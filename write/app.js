@@ -57,8 +57,9 @@ function login(mode = vault.has() ? 'open' : 'setup', message = '') {
     const key = h('input', { type: 'password', id: 'key', autocomplete: 'off', placeholder: 'github_pat_...', required: true, spellcheck: false });
     const pw2 = h('input', { type: 'password', id: 'pw2', autocomplete: 'new-password', required: true });
     form = h('form.card', { onsubmit: e => { e.preventDefault(); const k = key.value.trim();
-      if (/^gh[a-z]_/.test(k)) return fail('이 키는 다른 저장소까지 건드릴 수 있어요. 아래 방법대로 blog 저장소만 고른 키를 만들어 주세요.', key);
-      if (!/^github_pat_\w{20,}$/.test(k)) return fail('github_pat_ 로 시작하는 키를 그대로 붙여 넣어 주세요.', key);
+      const how = form.querySelector('.how');
+      if (/^gh[a-z]_/.test(k)) { how.open = true; return fail(`지금 넣은 키는 ${k.slice(0, 4)}로 시작하는 예전 방식(classic) 키예요. 모든 저장소를 건드릴 수 있어서 여기서는 받지 않아요. github_pat_로 시작하는 새 방식(fine-grained) 키가 필요해요. 위의 "키 만드는 방법"대로 만들어 주세요.`, key); }
+      if (!/^github_pat_\w{20,}$/.test(k)) { how.open = true; return fail('github_pat_로 시작하는 키를 처음부터 끝까지 붙여 넣어 주세요. 키가 없다면 위의 "키 만드는 방법"대로 만들면 돼요.', key); }
       if (pw.value.length < 8) return fail('비밀번호는 8자 이상으로 정해 주세요.', pw);
       if (pw.value !== pw2.value) return fail('비밀번호 두 칸이 서로 달라요.', pw2);
       busy(go, 'GitHub에서 확인하는 중', async () => { try { await enter(k, true); await vault.lock(pw.value, k); key.value = ''; await home(); } catch (x) { fail(x.message, key); } });

@@ -27,7 +27,7 @@ avatar: /assets/img/profile.jpg
 
 # 소개 아래에 한 줄씩 보입니다. 네 언어에서 똑같이 나옵니다. url을 적은 줄은 누르면 그 주소가 새 탭에서 열립니다.
 affiliation:
-  - text: PhD/MS integrated
+  - text: Integrated MS/PhD student
   - text: Korea University, Data Mining and Quality Analytics Lab (DMQA)
     url: https://dmqa.korea.ac.kr/
 

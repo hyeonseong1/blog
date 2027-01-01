@@ -57,3 +57,10 @@ html:lang(zh) :is(body, h1, h2, h3, h4, h5, .card-title, .site-title, .site-subt
 #sidebar #category-list a:hover, #sidebar #category-list a[aria-current] { color: var(--sidebar-active-color, #1d1d1d); }
 #sidebar #category-list a[aria-current] { font-weight: 700; }
 #sidebar #category-list .category-count { margin-left: .3rem; font-size: .8rem; opacity: .8; }
+
+/* 왼쪽 프로필: 긴 소개와 소속이 메뉴와 겹치지 않게 높이를 글에 맞춥니다 */
+#sidebar .profile-wrapper .site-subtitle { height: auto; line-height: 1.5; word-break: keep-all; word-spacing: normal; }
+html:is(:lang(ja), :lang(zh)) #sidebar .profile-wrapper .site-subtitle { word-break: normal; }
+#sidebar .profile-wrapper .affiliation { list-style: none; margin: .7rem 0 0; padding: 0; font-size: .85rem; line-height: 1.45; color: var(--site-subtitle-color, #717171); }
+#sidebar .profile-wrapper .affiliation li + li { margin-top: .25rem; }
+#sidebar .profile-wrapper .affiliation li:first-child { font-weight: 700; }

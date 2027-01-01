@@ -13,6 +13,11 @@
 
     <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
+    {% if site.affiliation %}
+      <ul class="affiliation" lang="en">
+        {% for line in site.affiliation %}<li>{{ line }}</li>{% endfor %}
+      </ul>
+    {% endif %}
   </header>
   <!-- .profile-wrapper -->
 

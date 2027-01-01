@@ -64,6 +64,9 @@ html:is(:lang(ja), :lang(zh)) #sidebar .profile-wrapper .site-subtitle { word-br
 #sidebar .profile-wrapper .affiliation { list-style: none; margin: .7rem 0 0; padding: 0; font-size: .85rem; line-height: 1.45; color: var(--site-subtitle-color, #717171); }
 #sidebar .profile-wrapper .affiliation li + li { margin-top: .25rem; }
 #sidebar .profile-wrapper .affiliation li:first-child { font-weight: 700; }
+#sidebar .profile-wrapper .affiliation a { color: inherit; text-decoration: none; border-radius: .2rem; }
+#sidebar .profile-wrapper .affiliation a:hover, #sidebar .profile-wrapper .affiliation a:focus-visible { color: var(--sidebar-active-color, #1d1d1d); text-decoration: underline; text-underline-offset: .2em; }
+#sidebar .profile-wrapper .affiliation a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* 첫 화면 카드: 넓은 화면 3열, 중간 2열, 휴대폰 1열. 자리를 넓게 쓰려고 오른쪽 칸은 접습니다 */
 #main-wrapper .row:has(#post-grid) > main, #main-wrapper .row:has(#post-grid) + .row > #tail-wrapper { width: 100%; flex: 0 0 100%; }

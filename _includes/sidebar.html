@@ -15,7 +15,7 @@
     <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
     {% if site.affiliation %}
       <ul class="affiliation" lang="en">
-        {% for line in site.affiliation %}<li>{{ line }}</li>{% endfor %}
+        {% for line in site.affiliation %}<li>{% if line.url %}<a href="{{ line.url }}" target="_blank" rel="noopener">{{ line.text }}</a>{% else %}{{ line.text }}{% endif %}</li>{% endfor %}
       </ul>
     {% endif %}
   </header>

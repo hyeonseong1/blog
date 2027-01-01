@@ -1,0 +1,64 @@
+T|Column Space: Linear Combination, Span, and Rank
+1|In this post, we look at linear combination, span, and rank, which are needed to understand column space.
+3|We will also look at several important matrices.
+5|Linear combination
+7|A linear combination is the sum of vectors, each multiplied by a scalar.
+13|In other words, a linear combination is a way to express a new vector within the <b>subspace spanned</b> by the given vectors, by multiplying them by scalars and adding them.
+17|What is the space that vectors span?
+18|Let's look at the example below.
+20|Suppose we have vectors x, y, and z.
+26|If we think of each as a point in 3-dimensional coordinates, we can express every point in those coordinates through scalar multiplication.
+27|Expressed as a linear combination, this is as follows.
+33|Visualizing the range that the vector {1} can represent gives the following.
+37|In this way, <b>if a vector can be expressed as a linear combination of existing vectors, we say that it is in their span.</b>
+38|Since stacking vectors gives a matrix, the concept of span is also used for matrices.
+39|The range that a matrix A spans is written as {1} or {2}.
+41|However, the information in all the vectors is not always preserved.
+42|The span is related to the number of columns of the matrix the vectors pass through. In particular, as with the vectors x, y, and z above, the full dimension is expressed only when the vectors being combined are linearly independent.
+46|Linear independence is defined as follows.
+48|For N nonzero vectors {1},
+54|if the linear combination coefficients {1} that satisfy the equation above must be {2}, the vectors are linearly independent.
+56|What this means is that vectors are linearly independent when you cannot obtain one of them by scaling another.
+58|A typical example of linear independence is orthogonal vectors.
+60|Incidentally, when a vector is an essential component of a space, it is called a basis vector.
+64|Rank is the number of linearly independent columns (or rows) of a matrix.
+66|Let's understand it through the examples below.
+67|The rank of matrix A is {1}.
+73|The rank of matrix B is {1}.
+79|The rank of matrix C is {1}.
+85|Are you getting a feel for it?
+86|If no vector can be expressed by scaling another, they are linearly independent.
+87|Count how many linearly independent vectors there are, and that is the rank of the matrix.
+89|Next, here are the properties of rank and some terminology.
+91|Properties of rank
+94|This holds because if the columns are linearly independent, transposing turns the columns into rows, and linear independence is preserved in the process.
+101|From the equation above, we can see that {1}.
+103|Terms often used with rank
+106|When the number of rows ‹ the number of columns, {1}
+109|When the number of rows › the number of columns, {1}
+111|full rank (for a square matrix)
+112|When the number of rows = the number of columns, {1}
+117|Various matrices
+119|1. Identity matrix
+121|For a matrix A,
+127|the matrix {1} that satisfies this is called the identity matrix.
+129|2. Inverse matrix
+131|For a matrix A, the matrix that gives the identity matrix ({1}) when multiplied by A is called the inverse matrix.
+137|3. Diagonal matrix
+139|A matrix A with at least one nonzero element on its diagonal (and zeros elsewhere) is called a diagonal matrix ({1}).
+145|This is also a diagonal matrix.
+151|4. Square matrix
+153|A matrix A with the same number of rows and columns is called a square matrix.
+156|5. Orthogonal matrix
+158|For a square matrix A, if its <b>column vectors are mutually orthogonal and each has magnitude 1</b>, it is called an orthogonal matrix ({1}).
+160|Note that the magnitude is 1.
+161|{1}, and each column vector of Q has magnitude 1.
+163|Matrix multiplication is, in order, the inner product of rows and columns.
+164|Since the inner product of different columns is 0, the following holds. ({1})
+166|Now, multiplying both sides by {1}
+172|gives this result.
+174|This result has the advantage that the inverse matrix, which is complicated to compute, can be replaced by the transpose.
+176|Wrapping up
+178|In this post, we looked at column space, which is very important from the linear transformation perspective of matrices.
+179|These concepts are the most important foundations of linear algebra, so be sure to understand them before moving on.
+181|In the next post, we look at the null space and how to compute linear transformations of matrices in order to find solutions.

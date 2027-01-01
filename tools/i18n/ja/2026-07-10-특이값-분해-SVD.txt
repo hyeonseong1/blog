@@ -1,0 +1,26 @@
+T|特異値分解 (Singular Value Decomposition, SVD)
+1|PCA に用いられる eigenvalue decomposition は、正方行列かつ symmetric な場合にのみ行える方法だった。
+3|この欠点を解決するために、本記事では、正方行列でも symmetric でもない行列に対して固有値分解と同じように行える方法である特異値分解 (singular value decomposition, SVD) を扱う。
+7|SVD は、m x n 行列を直交行列と対角行列の積に分解する方法である。
+13|{1} は m x m orthogonal matrix (直交 & 大きさ=1) を意味し、{2} の固有ベクトルを要素として持つ。
+14|{1} は {2} の特異値を対角成分に持つ m x n 行列である。
+15|{1} は n x n orthogonal matrix (直交 & 大きさ=1) を意味し、{2} の固有ベクトルを要素として持つ。
+17|特異値は、{1} や {2} の固有値の平方根を意味する。
+18|大きい順にデータの重要度を表す。
+20|SVD は eigenvalue decomposition を模したものなので、m x n 行列でも {1} の形と同じように分解できるように合わせたものである。
+21|どうするかというと、固有値と固有ベクトルを求め、余ったマスは 0 で埋めてしまう。
+23|SVD がどのように eigenvalue decomposition に倣っているのか、数式で見てみよう。
+25|SVD は、{1} と {2} の積が symmetric で square matrix であるという点から始まる。
+26|{1} の場合、
+32|Eigenvalue decomposition のように {1} の形に分解される。
+40|こちらも eigenvalue decomposition のように {1} の形に分解される。
+42|Eigenvalue decomposition と SVD の違いは、固有値と特異値である。
+44|もう一つ
+46|SVD は eigenvalue decomposition を一般化したものなので、固有値と固有ベクトルを求める形でも表せる。
+52|において {1} なので ({2} orthogonal matrix)
+58|ただし、行列なので {1} の形ではなく {2} の形である。
+60|線形変換の観点から見ると、
+66|x を線形変換しても方向は変わらず、大きさだけが変わるという意味に解釈できる。
+68|まとめ
+70|ここまで、線形代数でよく使われる方法と基本概念について見てきた。
+72|しっかり勉強して自分のものにし、AI で線形代数をうまく活用できるようになってほしい。

@@ -1,0 +1,126 @@
+# 블로그 기본 설정. 대부분 이 파일만 고치면 됩니다.
+theme: jekyll-theme-chirpy
+
+lang: ko-KR
+timezone: Asia/Seoul
+
+title: 장현성 님의 블로그
+tagline: 강화학습, VLA 공부합니다.
+description: 강화학습, VLA, 선형대수학, 확률과 통계를 공부하며 정리하는 블로그입니다.
+
+# 공개 주소: https://hyeonseong1.github.io/blog/
+# hyeonseong1.github.io 저장소에는 개인 홈페이지가 있어, 블로그는 blog 저장소에 따로 둡니다.
+# 저장소 이름을 바꾸면 baseurl도 같은 이름으로 바꾸세요.
+url: "https://hyeonseong1.github.io"
+baseurl: "/blog"
+
+github:
+  username: hyeonseong1
+
+social:
+  name: 장현성
+  links:
+    - https://github.com/hyeonseong1
+
+# 프로필 사진: assets/img/ 에 넣고 경로를 적으세요. 예) /assets/img/avatar.png
+avatar:
+
+theme_mode: # 비워 두면 기기 설정을 따라갑니다. light 또는 dark로 고정할 수 있습니다.
+toc: true
+cdn:
+paginate: 10
+
+# 댓글(giscus): 독자가 GitHub 계정으로 남기고, 내용은 blog 저장소의 Discussions에 쌓입니다.
+# repo_id와 category_id가 비어 있으면 댓글 창을 아예 보여 주지 않습니다.
+comments:
+  provider: giscus
+  giscus:
+    repo: hyeonseong1/blog
+    repo_id:
+    category: Announcements # 새 토론은 giscus와 주인만 만들 수 있고, 댓글은 누구나 답니다.
+    category_id:
+    # 글마다 토론 하나. 한 글의 한국어, 영어, 중국어, 일본어 쪽이 같은 토론을 씁니다.
+    strict: 1 # 비슷한 글끼리 댓글이 섞이지 않게
+    input_position: top
+    lang: # 비워 두면 보고 있는 쪽의 언어를 따라갑니다.
+    reactions_enabled: 1
+
+pwa:
+  enabled: false
+
+assets:
+  self_host:
+    enabled: false
+
+kramdown:
+  # 따옴표와 말줄임표를 쓴 그대로 둡니다.
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols: { hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+  # 번역된 글 (tools/i18n.py build 가 만듭니다)
+  en: { output: true }
+  ja: { output: true }
+  zh: { output: true }
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      toc: true
+      comments: true
+      math: true # 모든 글에서 수식을 씁니다.
+      render_with_liquid: false # 수식의 {{ }} 가 깨지지 않게 합니다.
+      permalink: /posts/:title/
+  - scope: { path: "", type: en }
+    values: { layout: post, toc: true, comments: true, math: true, render_with_liquid: false, permalink: "/en/posts/:title/" }
+  - scope: { path: "", type: ja }
+    values: { layout: post, toc: true, comments: true, math: true, render_with_liquid: false, permalink: "/ja/posts/:title/" }
+  - scope: { path: "", type: zh }
+    values: { layout: post, toc: true, comments: true, math: true, render_with_liquid: false, permalink: "/zh/posts/:title/" }
+  - scope: { path: "", type: tabs }
+    values:
+      layout: page
+      permalink: /:title/
+
+sass:
+  style: compressed
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - Gemfile.lock
+  - tools
+  - README.md
+  - vendor
+  - preview
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/

@@ -1,0 +1,36 @@
+T|[基于图像的强化学习] DrQ-v2: 强化学习高手是这样设计的
+1|本文介绍 DrQ-v2，它是 DrQ 的后续研究，而 DrQ 在基于图像的强化学习中利用增强改善了性能。DrQ 已在之前的[文章]{1}中介绍过。
+3|论文标题 [ICLR 2022]
+11|一句话总结: 对 Q 函数应用图像增强技术，构造出对图像像素变化噪声具有鲁棒性的 Q 函数。
+15|之前的研究甚至没有改变超参数设置，只是展示图像增强对已有技术是否有效。后续研究则是在之前研究的基础上改动各种内容，集中精力最大限度地提升性能。从 DrQ 到 DrQ-v2 的变化整理如下。
+17|更换骨干 RL: SAC {1} <b>DDPG</b>
+18|用 <b>Multi-step return</b> 放大奖励信号
+19|在作为主要 augmentation 技术的 random shift 中加入 <b>bilinear interpolation</b>
+23|由于增加和修改的技术很多，自然可以预料到 ablation study 会很重要。
+25|DrQ-v2 模型结构
+30|1. 更换骨干 RL: SAC {1} DDPG
+32|为了更好地计算 TD-error 并给出明确的奖励信号，同时降低 computational cost，作者选择了 DDPG 而不是 SAC (SAC 中还有 TD-error + 熵的计算项，因此计算复杂)。此外，DDPG 还有便于应用 n-step return 的优点。除此之外，还应用了称为 clipped double Q-learning 的技术，它训练 2 个 Q 函数，并使用两个 Q 函数中较低的 value，因此起到缓解 reward overestimation 的作用。当 transition 为 {1} 时，损失函数如下。
+38|这里 {1} 表示 {2} 的 1 和 2，{3} 通常用于想在某个值上增加波动性 (噪声) 的时候，这里用作 {4}，且 {5}。{6} 和 {7} 是 Q target network 的 slow moving weights (可以理解为保存参数更新前的参数)。{8}。最后，TD target {9} 如下。
+44|策略函数通过最大化 Q 函数进行训练。
+50|2. 用 Multi-step return 放大奖励信号
+52|前面已经提到，当把 transition 定义为 {1} 时，像 {2} 那样利用 n-step 的奖励就是 multi-step return。
+54|3. 在作为主要 augmentation 技术的 random shift 中加入 bilinear interpolation
+56|与 DrQ 一样，给 84 x 84 的图像添加填充，再随机 crop 图像，到这里都相同，但方式有差异。DrQ 的移动量是整数，而 DrQ-v2 的移动量是实数。例如，假设从原始图像向左移动了 1.3 个像素。这时，用向左移动 2 个像素时像素值的 0.3 倍，加上向左移动 1 个像素时的 0.7 倍来生成像素。双线性插值是图像处理领域非常基础的技术，用图表示如下。
+63|在 AI 训练中，通常使用固定 learning rate 或逐渐减小的 annealing 方式，而在强化学习中，越是让智能体不断寻找新动作，学习的不稳定性就越大，因此常常会减小 learning rate。DrQ-v2 从这一角度出发，使用如下的 linear decay {1}。
+69|{1} 在 {2} 时间内，从既是标准差又是 exploration rate 的 {3} 逐渐减小到 {4}。
+73|DrQ-v2 使用了比 DrQ 大 10 倍的 replay buffer size。其余超参数方面，使用了小 10 倍的 learning rate、更小的 mini-batch size 等。此外还有其他改变的超参数，但据说这 3 个超参数是对性能影响最大的因素。
+75|实验结果
+79|Figure 1: (左边 2 张): Average performance results across 12 challenging tasks. (右边 2 张): Performance on the Humanoid Walk, previously unsolved with model-free methods.
+82|与已有算法不同，DrQ-v2 不仅能成功完成 easy tasks，也能成功完成 medium、hard tasks。作者还提到，伴随着这种性能提升，实际完成训练所需的时间，即 wall-clock time 也减少了，以此证明所提模型的优越性。
+86|Figure 3: (a) 以更少的样本获得高性能。(b) 总训练时间。
+89|从上图可以看出，DrQ-v2 用更少的样本获得了更好的性能。按照实验结构，奖励的上限为 1000，而 DrQ-v2 甚至表现出接近 1000 的性能。此外还可以看到，在总训练时间方面，DrQ-v2 也快得多。
+91|与 Model-based RL 的比较
+93|Figure 4: (a) 以更少的样本获得高性能。(b) 总训练时间。
+96|DrQ-v2 还没有完全超越 model-based RL 的 Dreamer-v2 的性能，但优点是训练时间本身得到了很大改善。对该性能的改善被留作 future work。
+103|消融实验只整理了在构成 DrQ-v2 时发挥最重要作用的要素。这些要素共有 4 个，分别是 (a) RL backbone、(b) n-step returns、(c) replay buffer size 和 (d) exploration scheduling。实验环境设置为三种不同的难度。
+105|看 (a)，如果把 DrQ-v2 的骨干换成 SAC，性能会急剧下降。作者们推测原因在于 SAC 的熵项。他们推测，SAC 的熵项在某些情况下有过早崩溃的倾向，因此为寻找最优动作而进行的探索会更少。实际上，结果 (a) 显示，采用简单 exploration 策略的 DDPG 性能更好。
+107|看 (b)，虽然表现并不一致，但可以看到，在大多数 task 中，应用 n-step returns 时的性能比 1-step return 有了显著提高。此时，由于 SAC 在计算 n-step returns 时需要多次计算熵，效率较低，因此采用了 Q 函数计算相对简单的 DDPG。
+109|看 (c)，使用较大的 replay buffer 性能更好。作者们提出假设，较大的 replay buffer 在避免灾难性遗忘问题方面起着重要作用。因为像 Reacher 或 humanoid tasks 那样初始状态分布多样时，需要更大的存储来容纳更多可能的动作。
+111|最后看 (d)，它比较了把 exploration noise 固定为 0.2 的方式与从 1.0 逐渐减小到 0.1 的方式的性能。作者们解释说，初期较大的 exploration noise 具有一种 boosting 效果，有助于找到最优动作。据说这种 exploration scheduling 方式在困难的 task，即 humanoid tasks 中很有用。
+113|结语
+115|DrQ-v2 重新设计或替换了 DrQ 中的多个模块，看起来没有很大的 novelty，但在如何组合多个模块才能使性能最大化这一点上，是一篇有意义的论文。在设计基于图像的强化学习智能体时，可以从中获得关于各模块应在何时、使用多少的 insight。

@@ -1,0 +1,26 @@
+T|Principal Component Analysis (PCA)
+1|In this post, we look at principal component analysis (PCA).
+3|PCA is mainly used when you want to compress data.
+7|PCA is a method for finding the vectors that best represent the distribution of the data.
+8|We find the vector that points in the direction with the largest variance,
+9|and then find the vectors perpendicular to it, one after another.
+11|To find the unit vector that best represents the data, we define the difference between the vector and the data as the error and <b>find the vector that minimizes the error.</b>
+12|First, let {1} be one point in the data distribution.
+18|Since we only want to know the direction, we set the magnitude of the vector we are looking for to 1.
+24|To compute the relationship between the vector we are looking for and the data, we move the center of the data distribution to 0. (That is, we look only at the deviation of the data.)
+30|We treat the magnitude of the data projected orthogonally onto the unit vector as the error, and set up a formula for finding the unit vector that makes this error small.
+40|Let's expand and organize the formula.
+54|Here {1} is the mean of the squared deviations, that is, the variance. Since it is a matrix, it is the covariance matrix.
+60|Simplifying the formula gives
+70|Now we can solve the formula above with the Lagrange multiplier method. (The Lagrange multiplier method is often used in constrained optimization.)
+76|We differentiate the formula with respect to the variable we want and find the value where the derivative is 0.
+90|({1} is symmetric, so transposing it leaves it unchanged.)
+91|The result can be interpreted as follows: by finding the eigenvalues and eigenvectors, we can find the vector that best represents the data distribution.
+93|However, since this is not a convex problem, there may be more than one solution.
+94|So we have to choose one eigenvalue and its eigenvector.
+95|Since we were looking for {1}, we choose the largest eigenvalue.
+96|The next principal component is perpendicular to that vector, and it is the eigenvector with the second largest eigenvalue.
+98|The explanation so far can be drawn as the following figure.
+102|Wrapping up
+104|In this post, we looked at why PCA is used and how it works.
+106|In the next post, we look at singular value decomposition (SVD).

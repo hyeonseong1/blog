@@ -1,0 +1,46 @@
+T|Inverse Matrix, Determinant, Trace, and Least Squares
+1|The inverse matrix is used to find the values in a system of linear equations.
+2|The determinant is used to decide whether an inverse matrix exists, and it also lets us measure how much a linear transformation expands or shrinks space.
+3|The trace can make calculations easier.
+4|Least squares is one of the effective ways to reduce error in calculations that contain error.
+6|Inverse matrix
+8|For a square matrix {1}, if multiplying it by some square matrix {2} gives the identity matrix {3}, the matrix {4} is called the inverse matrix of {5}.
+14|That {1} is the inverse matrix of {2} is written as follows.
+20|In this case, we say that {1} is invertible.
+22|Statements equivalent to being invertible
+25|{1} is full rank.
+28|Properties of the inverse matrix
+36|Computing the inverse matrix
+38|Given a matrix {1}, we use Gauss-Jordan elimination to find the matrix that gives the identity matrix when multiplied by A.
+48|Build the augmented matrix for Gauss-Jordan elimination.
+54|Perform Gauss-Jordan elimination.
+72|Writing the operations so far with letters gives the following.
+106|This formula is simple and is used often when computing the inverse of a 2x2 matrix, so it is written as the following formula.
+112|(where {1})
+114|In the condition {1}, {2} is the determinant.
+116|Determinant
+118|The determinant of a 2x2 matrix is {1}.
+119|The determinant of a 3x3 matrix is as follows.
+127|In the order shown in the figure, give a coefficient of {1} when (row + column) is odd and {2} when (row + column) is even, then compute.
+128|For example, b is in row 1, column 2, and 1+2=3 is odd, so its coefficient is {1}.
+130|What the determinant means
+132|The determinant is a scalar measure of the ratio by which space is expanded or shrunk in a linear transformation.
+133|If the determinant is 0, it means that the space is squashed to 0 by the linear transformation (the direction and magnitude information disappears).
+134|Furthermore, a matrix whose determinant is 0 loses direction and magnitude information in the linear transformation, so we can see that its inverse cannot be found.
+149|Trace
+155|The trace is the sum of the diagonal elements of a square matrix.
+167|Least squares
+171|Least squares is a method for finding the vector {3} that best represents the vector {2} within the dimensions that have the column space {1}.
+173|Taking the foot of the perpendicular dropped from the vector {1} to the {2} dimension as the reference, let's define the difference between {3} and the vector {4} as the error {5}.
+179|Least squares optimizes to find the {1} that minimizes the square of the error.
+185|If we simply replace {1} and {2} with {3} and {4}, this becomes the mean squared error (MSE) cost function, a formula often seen in AI.
+191|Taking the partial derivative of the formula above with respect to {1}, we can obtain a unique solution thanks to the convexity of quadratic functions (a maximum or minimum exists).
+201|Why the square?
+203|Let's look at a quadratic function.
+207|For a quadratic function, the smaller the absolute value of the input is below 1 (the closer to 0), the smaller the output, and the larger it is above 1, the larger the output.
+208|If we view the output of the quadratic function as the error {1}, a larger error gives a larger cost value, and an error closer to 0 gives a smaller cost value.
+209|In terms of neural network updates, this lets us model things so that the network updates more for values with large errors and only slightly for values with small errors.
+211|Wrapping up
+213|In this post, we looked at the inverse matrix, determinant, trace, and least squares.
+215|These are all foundational concepts, so let's learn them well.
+217|In the next post, we look at eigenvalues and eigenvectors, the highlight of linear algebra.

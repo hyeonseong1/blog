@@ -1,0 +1,60 @@
+T|Discrete and Continuous Probability Distributions
+1|In this post, we start with discrete and continuous random variables and then look at PDF and CDF.
+3|The concepts are not hard, but they can be confusing, so let's keep the discrete and continuous ideas clearly apart.
+5|Random variables (RV)
+7|In the last post, I described a random variable as a kind of variable used to define probability.
+9|More precisely, though, it is a function.
+15|describes the random variable {1}.
+16|{1} is the outcome of a trial of a random experiment. (ex. heads or tails of a coin)
+17|{1} is a numeric value, as when 'heads' is converted to the number 1.
+19|In short, the random variable {1} is a function that maps an outcome {2} to a number {3}.
+20|Then why is it called a random <b>variable</b>?
+21|An ordinary function has a set (fixed) mapping, but with a random variable, {1} is random, so we cannot know which value will come out.
+23|Example 1 (discrete random variable)
+25|Let's understand this with an example.
+26|Suppose there is an experiment that can end in success ({1}) or failure ({2}).
+27|The set of possible outcomes is {1}.
+28|Then the random variable can be defined as follows.
+34|When 1 value is mapped to 1 outcome like this, it is called a discrete random variable.
+36|Example 2 (continuous random variable)
+38|In contrast, when we express the probability that the outcome falls within a certain continuous range, it is called a continuous random variable.
+39|In this case, the random variable can be expressed as in the example below.
+49|Discrete) Probability mass function (PMF)
+55|A discrete probability distribution shows how probability values are distributed over the values of the discrete random variable {1}.
+56|Here {1} is called the probability mass function (pmf).
+58|The PMF has the following properties.
+62|Discrete) Cumulative distribution function (CDF)
+70|Given the following discrete probabilities, the CDF is as follows.
+77|That is, the CDF is the cumulative function of the PMF.
+79|As a figure, it looks like this.
+83|Since the CDF accumulates values over a range, the value for a specific interval can be computed as follows.
+89|"{1}" means the largest value smaller than {2}.
+90|ex) If {1} can be 1, 2, 4, 6, or 7, then "{2}" is 6 and "{3}" is 4.
+91|It can also be written in the following way with the same meaning.
+97|Caution)
+98|The CDF involves inequalities.
+99|<b>For the CDF of a discrete random variable, you must take the inequality signs into account.</b>
+100|In contrast, the CDF of a continuous random variable is not much affected by the inequality signs.
+102|Continuous) Probability density function (PDF)
+108|The PDF gives the probability of a non-overlapping <b>interval</b> as a value.
+109|Caution) For a specific case rather than an interval, the probability is 0. ({1})
+111|The PDF {1} must satisfy the following conditions.
+115|The PDF looks like this as a figure.
+125|Since the PDF is defined through an integral, it is not affected by the inequality signs.
+128|Continuous) Cumulative distribution function (CDF)
+134|The CDF of a continuous random variable is the cumulative function of its PDF.
+135|As a figure, it looks like this.
+139|ex) The CDF obtained from the uniform distribution PDF of a continuous random variable is as follows.
+151|Because the CDF is cumulative, its values can be found as the difference over an interval, as below.
+163|Note) Differentiating the CDF gives the PDF.
+169|Expected value
+171|For a continuous random variable {1}, the expected value of the PDF {2} is as follows.
+177|If the PDF of a continuous random variable {1} is {2}, and {4} is an arbitrary function of {3}, the expected value of {5} is found as follows.
+183|Variance
+189|For a continuous random variable {1}, the variance of {2} is the expected value of the squared deviation of the continuous random variable.
+191|The standard deviation is {1}.
+193|Wrapping up
+195|In this post, we looked at random variables from the function perspective, and then at the discrete PMF, discrete CDF, continuous PDF, and continuous CDF.
+196|Be careful not to confuse the discrete and continuous concepts.
+197|AI papers mostly deal with continuous variables, but actual implementations use discrete variables, so you need to know this difference well.
+199|In the next post, we look at the normal distribution, which is very important in probability and statistics.

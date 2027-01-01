@@ -1,0 +1,71 @@
+T|Matrices, Vectors, and the Inner Product
+1|One of the foundations of AI is linear algebra.
+2|That is because linear algebra lets us load data and optimize the work with parallel computation.
+3|In this post, we look at the basics of matrices and vectors and how to operate on them, and interpret them from several perspectives.
+5|What is a matrix?
+7|A matrix is a way of writing a system of linear equations so that it is easier to solve!
+8|That may not be intuitive yet, so let's look at the following example.
+10|When you first learn about systems of linear equations, you see equations like these.
+16|To solve the system above, you have to rearrange one of the equations in terms of a single variable, or multiply by suitable coefficients and subtract one equation from the other.
+17|But what if there are many more linear equations?
+19|It becomes hard to see the coefficients at a glance.
+20|This is where matrices come in.
+26|A matrix is usually denoted by an uppercase letter.
+27|Within each pair of brackets, the numbers arranged horizontally are called a row, and the numbers arranged vertically are called a column.
+28|In order, the brackets above are called 2x2, 2x1, and 2x1 matrices. (Read the x as "by".)
+29|The numbers inside the brackets are called elements, and they are indexed from left to right and top to bottom, as in {1}.
+31|What is a vector?
+33|Mathematics likes to define edge cases and special cases.
+34|For matrices, when at least one of the row or column dimensions is 1, we call it a vector. (We will look at what a dimension is in a later post. For now, just think of it as the number of elements along the rows and columns.)
+36|For example, the following is a vector.
+42|Vectors are usually written with a right arrow above v, with an underline, or in boldface. This blog uses the underline.
+44|When the vector runs vertically it is called a column vector, and when it runs horizontally it is called a row vector.
+45|Example of a row vector: {1}
+47|Transpose
+49|In linear algebra we often swap the elements of rows and columns, and this is called the transpose.
+50|Let's understand it through an example.
+56|You can think of it as the rows moving into the columns.
+57|The 1st row moved to the 1st column, and the 2nd row moved to the 2nd column.
+59|Put more simply, you can also say that the elements on the diagonal in the \ direction stay where they are, and the elements on opposite sides of the \ swap places.
+61|Matrix and vector operations
+63|Let's learn how the operations work through examples.
+64|Wait! Linear algebra operations always assume that the number of rows "or" columns matches.
+65|Keep this in mind as we go through the examples.
+67|Matrix addition
+73|Just add the elements in the same position.
+74|Subtraction works the same way.
+76|However, a 2x2 matrix must be added to or subtracted from another 2x2 matrix.
+77|We do not deal with cases where the numbers of rows and columns do not match.
+79|Matrix multiplication
+85|[Order of operations]
+86|Multiply the 1st row of the 1st matrix by column <b>1</b> of the 2nd matrix, and write the result in position {1}.
+87|Multiply the 1st row of the 1st matrix by column <b>2</b> of the 2nd matrix, and write the result in position {1}.
+88|Multiply row <b>2</b> of the 1st matrix by column <b>1</b> of the 2nd matrix, and write the result in position {1}.
+89|Multiply the 2nd row of the 1st matrix by column <b>2</b> of the 2nd matrix, and write the result in position {1}.
+90|[Product of a row and a column]
+96|For multiplication, the columns and rows must match at the point where the two matrices meet.
+97|Since we are multiplying a 2x2 matrix by a 2x2 matrix, the number of columns of the first matrix (2) equals the number of rows of the second matrix (2), so the operation is possible.
+99|Transpose properties
+101|The transpose, which is often used to make the numbers of rows and columns match in matrix multiplication, has various properties.
+102|These are basic, so you should know them well.
+106|{1} # Transposing a product reverses the order of the product. Since transposing swaps rows and columns, the sizes still match in the reversed order.
+107|{1} # c is a scalar constant.
+108|{1} # det() is the determinant, which represents the size of the matrix. This value is closely related to the linear transformations covered in a later post.
+109|{1} # -1 denotes the inverse matrix. Multiplying a matrix by its inverse gives the identity matrix. ({2})
+111|What is the inner product?
+113|The inner product is mainly used in operations between vectors. It expresses the <b>similarity between vectors</b> as a scalar that takes both direction and magnitude into account.
+115|Suppose we have two column vectors a and b.
+121|The inner product of a and b is as follows.
+127|The inner product is the product of the magnitudes of a and b and the cosine of the acute angle between them.
+128|{1} denotes the magnitude of the vector.
+129|We will look at how to compute the magnitude in detail later, when we calculate vector norms.
+131|The inner product can also be explained as a projection, but for its direct connection to AI, I think it is more important to understand it as <b>"similarity between vectors"</b>.
+132|No other method is as simple and powerful as the inner product for understanding the meaning of data.
+134|Projection is mainly used in data compression.
+135|Let's just take a quick look at projection in a figure and move on.
+137|A figure expressing the inner product as a projection. Note that the vectors are unintentionally written in uppercase.
+140|There is also the dot product, which is similar to the inner product but is a narrower concept.
+141|The dot product means multiplying the elements in the same positions of the vectors.
+144|Wrapping up
+146|So far we have looked at the basic elements of linear algebra.
+148|In the next post, we will look at the meaning of these elements and their geometric perspective.

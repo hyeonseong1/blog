@@ -1,0 +1,48 @@
+body, h1, h2, h3, h4, h5, .card-title, .site-title, .site-subtitle {
+  font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif !important;
+}
+.content { word-break: keep-all; overflow-wrap: anywhere; }
+#avatar:not(:has(img)) { display: none !important; }
+.site-title, h1, .card-title { word-break: keep-all; }
+.site-title { font-size: 1.45rem !important; line-height: 1.35 !important; }
+.site-subtitle { font-style: normal !important; }
+
+/* 긴 수식은 화면을 밀지 않고 가로로 스크롤 */
+mjx-container[display="true"] { min-width: 0 !important; overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .25rem 0; }
+
+/* 링크 카드, 첨부 파일 */
+.content a.link-card, .content a.file-card {
+  display: block; border: 1px solid var(--main-border-color, #dcdcdc) !important; border-radius: .6rem;
+  padding: .8rem 1rem; text-decoration: none; line-height: 1.5;
+}
+.content a.link-card small { display: block; opacity: .7; }
+.content a.file-card::before { content: "\1F4CE\00A0"; }
+
+/* 형광펜 */
+.content .hl { background: #fff1a8; color: inherit; padding: 0 .15em; border-radius: .2em; }
+html[data-mode="dark"] .content .hl { background: #6a5a12; color: #fff; }
+@media (prefers-color-scheme: dark) { html:not([data-mode]) .content .hl { background: #6a5a12; color: #fff; } }
+
+/* 밑줄 */
+.content .ul { text-decoration: underline; text-underline-offset: .2em; }
+
+/* 언어 버튼: 검색창 바로 옆 */
+@media (min-width: 850px) { #topbar #search { margin-left: auto !important; } }
+#lang-switch { flex-shrink: 0; margin-left: .25rem; }
+#lang-switch > button { color: var(--text-muted-color, #757575); text-decoration: none; padding: .375rem .5rem; white-space: nowrap; }
+#lang-switch .lang-now { margin-left: .25rem; font-size: .9rem; }
+#lang-switch .dropdown-menu { background: var(--card-bg, #fff); border-color: var(--main-border-color, #dcdcdc); min-width: 9rem; }
+#lang-switch .dropdown-item { color: var(--text-color, #34343c); font-size: .95rem; padding: .4rem .75rem; }
+#lang-switch .dropdown-item:hover { background: var(--sidebar-hover-bg, rgba(127, 127, 127, .15)); }
+#lang-switch .dropdown-item.active { background: none; font-weight: 700; color: var(--link-color, #0056b2); }
+#lang-switch .dropdown-item.disabled { opacity: .55; }
+@media (max-width: 849px) {
+  #lang-switch .lang-now { display: none; }
+  #topbar:has(#search-cancel.loaded, #search.d-flex) #lang-switch { display: none; }
+}
+.tr-note { font-size: .9rem; color: var(--text-muted-color, #757575); margin: 1rem 0 0; }
+
+/* 중국어와 일본어는 글자 사이에서도 줄을 바꾸고, 그 언어의 글꼴을 씁니다 */
+html:lang(ja) :is(.content, .site-title, h1, .card-title), html:lang(zh) :is(.content, .site-title, h1, .card-title) { word-break: normal; }
+html:lang(ja) :is(body, h1, h2, h3, h4, h5, .card-title, .site-title, .site-subtitle) { font-family: 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif !important; }
+html:lang(zh) :is(body, h1, h2, h3, h4, h5, .card-title, .site-title, .site-subtitle) { font-family: 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif !important; }

@@ -1,0 +1,26 @@
+T|奇异值分解 (Singular Value Decomposition, SVD)
+1|PCA 中使用的 eigenvalue decomposition 只能用于既是方阵又 symmetric 的矩阵。
+3|为了解决这一缺点，本文将介绍奇异值分解 (singular value decomposition, SVD)，这种方法对既不是方阵也不 symmetric 的矩阵，也能进行与特征值分解类似的操作。
+7|SVD 是把 m x n 矩阵分解为正交矩阵与对角矩阵乘积的方法。
+13|{1} 是 m x m orthogonal matrix (正交 & 大小=1)，以 {2} 的特征向量为元素。
+14|{1} 是对角线上存放 {2} 的奇异值的 m x n 矩阵。
+15|{1} 是 n x n orthogonal matrix (正交 & 大小=1)，以 {2} 的特征向量为元素。
+17|奇异值是 {1} 或 {2} 的特征值的平方根。
+18|按大小顺序表示数据的重要程度。
+20|SVD 模仿 eigenvalue decomposition，使 m x n 矩阵也能按照与 {1} 相同的形式分解。
+21|具体做法是，求出特征值和特征向量后，把剩余的格子用 0 填满。
+23|我们用公式来看看 SVD 是如何仿照 eigenvalue decomposition 的。
+25|SVD 的出发点是，{1} 与 {2} 的乘积是 symmetric 的 square matrix。
+26|对于 {1}，
+32|与 eigenvalue decomposition 一样，可以分解为 {1} 的形式。
+40|这同样也像 eigenvalue decomposition 一样，可以分解为 {1} 的形式。
+42|Eigenvalue decomposition 与 SVD 的区别在于特征值与奇异值。
+44|还有一点
+46|SVD 是 eigenvalue decomposition 的推广，因此也可以表示为求特征值和特征向量的形式。
+52|其中 {1}，因此 ({2} orthogonal matrix)
+58|不过，由于是矩阵，形式不是 {1}，而是 {2}。
+60|从线性变换的角度看，
+66|可以解释为：对 x 做线性变换后方向不变，只有大小改变。
+68|结语
+70|到目前为止，我们介绍了线性代数中常用的方法和基本概念。
+72|希望大家努力学习，把它们变成自己的知识，并在 AI 中用好线性代数。

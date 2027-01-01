@@ -1,0 +1,69 @@
+T|Finding the Number of Solutions of an Equation
+1|In this post, we cover how to find the number of solutions of an equation in linear algebra.
+2|Roughly speaking, we are solving equations such as {1}.
+4|To understand this equation, we first need to understand the null space and how to determine the number of solutions.
+6|First, let's look at what a vector space, the space in which vectors exist, is.
+8|Then we look at the null space, where {2} in {1}, and at how many {3} are possible.
+12|What is a vector space?
+13|The space that vectors span? It is better to see that as one of the ways to make vectors.
+14|It is more accurate to see a vector space as a set of vectors that satisfies the definition below.
+16|<b>Given a set of vectors {1} and a set of scalars {2}, if vector addition and scalar multiplication are defined and these operations satisfy 8 axioms, {3} is called a vector space.</b>
+18|The 8 axioms are as follows.
+19|Commutativity of addition {1}
+20|Associativity of addition {1}
+21|Existence of a zero vector {1}
+22|Existence of additive inverses {1}
+23|Associativity of scalar multiplication {1}
+24|Identity element of scalar multiplication {1}
+25|Distributivity over vector addition {1}
+26|Distributivity over scalar addition {1}
+28|Null space
+30|The null space is
+36|the set of {1} that satisfies this.
+38|In other words, it is the set of coefficients x that make the linear combination of the columns of A equal to 0.
+44|Suppose we are given this matrix A.
+46|Then {1} can be written as follows.
+52|The possible {1} include the case where the vector x is the zero vector, and
+58|this case.
+60|The case where x is 0 always holds for any matrix A, so the general solution is written as a linear combination as follows.
+66|Dimension of the null space
+68|The dimension of the null space is found as follows.
+74|Here {1} is the number of columns and {2} is the rank.
+75|So in the case above, the null space of {1} has dimension 3-1=2.
+77|A 2-dimensional null space means that the vectors that become 0 after passing through A lie on a plane.
+78|If the matrix is full rank, then n=r, so the dimension is 0, which means that only the zero vector exists, as a single point.
+80|If the equation has the form {1}, the null space is called the left null space, and its dimension is given by {2}.
+81|Here m is the number of rows.
+83|Finding the number of solutions of an equation
+85|The number of solutions of an equation is determined by the rank.
+86|In the last post, we saw that there are 4 cases for rank.
+90|full rank (for a square matrix)
+93|Try to think of the answers yourself.
+94|The hint is that a matrix operation is another way of writing a system of linear equations.
+100|Let's draw these cases as figures.
+102|1. Full row rank
+106|Remember that a matrix operation is another way of writing a system of linear equations.
+107|Looking at matrix A, there are 2 linear equations to solve, and since it has full row rank, the two equations are independent. (They are not parallel.)
+108|That is, we can solve the equations using just 2 of the unknowns in the vector x. (The two unknowns must be linearly independent.)
+109|We use only 2 of the 10 and can fill the other 8 with any values, so there are infinitely many solutions.
+111|<b>So with full row rank, when a solution exists, different solutions can be made according to the number of free variables, so there are infinitely many solutions.</b>
+113|2. Full column rank
+117|Unlike full row rank, full column rank is a different situation.
+118|There are 10 linear equations to solve, but only 2 variables available.
+119|That is, the space that {1} can express is only 2-dimensional, which is not enough to express the 10 dimensions of vector b, so no solution exists.
+121|However, a solution exists in a special case.
+122|If the vector b is in the span of the column space of A, it can be expressed as a linear combination, so there is exactly one solution.
+124|<b>So with full column rank, there is either no solution or exactly 1.</b>
+126|3. Full rank (for a square matrix)
+130|If you found the answers to 1 and 2, the full rank case is easy.
+132|Full rank is also full row rank, so a solution exists, and it is also full column rank, so there is 1 solution.
+134|<b>So with full rank, there is exactly 1 solution.</b>
+136|4. Rank deficient
+138|The rank deficient case is slightly different from case 2.
+140|<b>If vector b is in the span of the column space of A, a solution exists.</b>
+141|Also, since the null space {1} of A contains nonzero vectors, adding any vector from the null space to a solution still gives a solution.
+142|So there are infinitely many solutions.
+144|<b>If vector b is not in the span of the column space of A, no solution exists.</b>
+146|Wrapping up
+148|In this post, we looked at how to find the number of solutions in linear algebra, along with the knowledge it requires.
+150|In the next post, I will introduce how to find the solutions directly.

@@ -1,0 +1,41 @@
+T|Normal Distribution and the Central Limit Theorem (CLT)
+1|In this post, we look at the normal distribution, which is used a great deal in AI.
+3|The power of the normal distribution is that you can draw the whole data from just the mean and variance.
+5|Normal distribution
+11|The formula for the normal distribution is defined as above.
+12|{1} is the random variable, {2} is the mean, and {3} is the standard deviation.
+13|{1} is a scaling constant that makes the area under the curve 1. (Because the probabilities must sum to 1.)
+14|{1} squares the deviation, and is designed to be symmetric and differentiable.
+15|The exponential function built on Euler's number {1} is designed so that the probability becomes very small as the deviation grows. (This is why the curve is bell-shaped.)
+16|{1} is divided by {2} to adjust the scale.
+17|The 2 is there so that the coefficient cancels out when differentiating (the same reason as in MSE loss). We divide by {1} because when the variance is large, a large deviation should count as less unusual, and conversely, when the variance is small, a larger deviation should count as more unusual.
+21|The advantage of normalization is that once you know the mean and variance, you know the distribution of the whole data.
+22|As in the figure above, if we know the mean and variance of various data, we can randomly sample enough data from the normal distribution to obtain all the data approximately.
+23|In AI, {1} and {2} can be "predicted (approximated)" by a neural network ({3}).
+25|Note 1) A normal distribution with mean 0 and variance 1 is called the standard normal distribution.
+27|Note 2) When some data is sampled from, or follows, a normal distribution, we write {1}.
+29|Values made by combining several independent factors tend to be close to a normal distribution, so many real-world phenomena can be explained by it.
+30|This can be explained by the central limit theorem, which comes next.
+32|Multivariate normal distribution (multivariate Gaussian distribution)
+40|Unlike in the univariate normal distribution, the mean and variance of the multivariate normal distribution take the form of a vector and a matrix.
+41|When the random variable {1} is {2}, {3} is defined over a multivariate variable ({4}).
+42|As in the univariate normal distribution, {1} is a scaling constant that makes the area under the curve 1.
+44|{1} is the square of the Mahalanobis distance, introduced so that {2} can also be handled for multivariate variables.
+45|With the Euclidean distance, connecting points at the same distance gives a circle.
+46|With the Mahalanobis distance, in contrast, connecting points at the same distance gives an ellipse.
+47|An ellipse lets us deal with scaling and rotation, so the correlation between variables can be cancelled out with scaling and rotation to make them independent.
+48|In other words, multiplying by {2} takes care of removing the spread of each variable and the correlation in Euclidean space ({1}), which is called whitening.
+49|The inverse matrix shrinks the directions with large variance and enlarges the directions with small variance.
+55|The squared Mahalanobis distance is also known to follow a chi-square distribution ({2}) with {1} degrees of freedom, so it is statistically meaningful.
+56|The chi-square distribution is the distribution followed by the sum of the squares of independent standard normal random variables.
+57|The chi-square distribution has positive skewness (a long right tail), but as the number of random variables increases, it gets closer to the bell-shaped normal distribution, as in the figure below.
+59|The k used here means the same as the degrees of freedom n
+62|Central limit theorem (CLT)
+64|Let the mean of {1} samples drawn independently from a population be as follows.
+70|<u>The central limit theorem says that</u> {1} <u>gets close to a normal distribution when</u> {4} <u>is large enough,</u> <u><b>regardless of the shape of the population's distribution,</b> as long as</u> {2} <u>and</u> {3} <u>are finite.</u>
+76|Standardizing the above
+82|gives this, which explains why the chi-square distribution gets closer to a normal distribution as the number of samples grows in the multivariate normal distribution.
+84|Wrapping up
+86|In this post, we looked at the normal distribution, which is really important in AI, and at the central limit theorem (CLT), which explains why the normal distribution appears so often.
+87|If anything here is wrong, please leave a comment.
+89|In the next post, we look at joint probability distributions.

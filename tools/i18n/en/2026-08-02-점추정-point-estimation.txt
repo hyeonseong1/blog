@@ -1,0 +1,58 @@
+T|Point Estimation
+1|In this post, we look at point estimation, which is used to find the probability at a specific point of a sampled continuous probability distribution, and at what methods there are.
+5|The purpose of point estimation is to choose, based on sample data, a single number that is a suitable value for {1}.
+6|Here {1} means the probability that best approximates the probability we want to know.
+8|Example)
+10|How you set the estimator {1} is up to you.
+14|Given 20 values like those above, the estimator can be set in various ways.
+16|1. Mean
+24|2. Median
+32|3. Midrange
+40|4. Trimmed mean
+48|Estimation error
+50|As you can see, the number changes depending on how the statistic is computed.
+51|We describe this by saying that the estimate has an error.
+57|How can we resolve the estimation error?
+59|The method is simple.
+60|Do the point estimation several times and use the mean of the estimates as the estimate.
+66|The {1} that satisfy the equation above are called unbiased estimators.
+68|theta is the population mean and hat{ theta} 1 is the sample mean.
+69|<i>{1} is the population mean and {2} is the sample mean.</i>
+71|If {1} has been estimated wrongly as above, the amount by which it differs from the mean of the actual distribution is the bias.
+73|Typical unbiased estimators are the sample mean and the sample variance.
+75|But why do we also use estimation methods that produce estimation error?
+76|The reason is to lower the variance.
+77|The unbiased estimators mentioned above need many samples, so with few samples they have the problem of large variance.
+78|Sampling itself can be quite costly, so we accept the trade-off and use them.
+82|For a set of n sampled data points {1}, typical unbiased estimators for the sample {2} are as follows.
+84|Sample mean
+90|Sample variance
+96|Note)
+97|Why is the denominator of the sample variance {1}?
+98|This is where degrees of freedom come in, which means the number of pieces of information currently known.
+99|That is, if we have {1} data points, we know {2} pieces of information, so the degrees of freedom are {3}.
+100|However, one constraint appears when computing the sample variance: the sum of the deviations must always be 0.
+101|Once {1} deviations are computed, the remaining 1 deviation is fixed, so the number of data points that can vary independently drops to {2}.
+102|Dividing by {1} could therefore make the variance come out smaller than it is, so we divide by the degrees of freedom {2}.
+104|Method of moments
+106|In statistics, a moment is a number that represents the average form or shape of the data.
+107|For example, the first moment represents the mean, and the second moment represents the mean of the squared data.
+109|The method of moments is used to solve an equation that expresses the parameter we want ({1}) in terms of variables that represent the sample.
+110|For example, the theoretical mean of the exponential distribution is {1}, and to estimate it we set it equal to the sample mean.
+116|If we set it like this, we only need to find {2} to get the parameter {1}.
+118|If there are 2 or more parameters to find,
+124|we estimate the parameters by computing this with {1}.
+126|It is a very simple method, but it is not used often because its error (variance) is large compared with maximum likelihood estimation, MLE.
+128|Maximum likelihood estimation (MLE)
+132|Maximum likelihood estimation is a method for finding the distribution that better represents the data, as in the figure above.
+133|The likelihood of each point is expressed as a conditional probability, assuming that the parameter {1} can be known, and is written with the symbol {2}.
+134|The likelihood is expressed as the following product of conditional probabilities. (Because we assume that events are drawn independently)
+140|As the figure also shows, the larger the value of {1}, the closer it is to the probability distribution that the sampled data represents, so we find the maximum likelihood.
+141|That is why it is called "maximum" likelihood estimation.
+147|For the exponential family (normal, binomial, Poisson, multinomial distributions, and so on), MLE is mathematically proven to be concave, so the answer can be found simply with the partial derivative with respect to {1}.
+148|Linear regression (MSE) and logistic regression (CE, BCE) are also known to be solvable with partial derivatives.
+149|In contrast, distributions whose minimum and maximum are hard to know cannot be solved with partial derivatives.
+150|A typical example is deep neural networks, which approximate the solution with gradient descent (GD).
+152|Wrapping up
+154|In this post, we looked at point estimation methods, which are used for parameter estimation, an important topic in statistics.
+156|In the next post, we look at confidence levels and confidence intervals.

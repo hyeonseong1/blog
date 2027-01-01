@@ -1,0 +1,9 @@
+<!-- 댓글: giscus 값이 모두 채워졌을 때만 표시 -->
+{% if page.comments and site.comments.provider == 'giscus' %}
+  {% if site.comments.giscus.repo_id and site.comments.giscus.category_id %}
+    {% include comments/giscus.html %}
+  {% endif %}
+{% elsif page.comments and site.comments.provider %}
+  {% capture path %}comments/{{ site.comments.provider }}.html{% endcapture %}
+  {% include {{ path }} %}
+{% endif %}

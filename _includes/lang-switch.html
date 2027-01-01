@@ -1,0 +1,20 @@
+<!-- 언어 버튼. 같은 쪽의 다른 언어 주소(page.alts)는 _plugins/languages.rb 가 넣어 줍니다. -->
+{% assign now = page.code | default: 'ko' %}
+{% assign codes = 'ko,en,zh,ja' | split: ',' %}
+<div id="lang-switch" class="dropdown">
+  <button type="button" class="btn btn-link" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language / 언어 / 语言 / 言語">
+    <i class="fas fa-globe fa-fw"></i><span class="lang-now">{{ site.data.i18n.site[now].label }}</span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end rounded-3 p-1">
+    {% for c in codes %}
+      {% assign words = site.data.i18n.site[c] %}
+      <li>
+        {% if page.alts[c] %}
+          <a class="dropdown-item rounded-2{% if c == now %} active{% endif %}" data-lang="{{ c }}" hreflang="{{ c }}" href="@@{{ page.alts[c] | relative_url }}">{{ words.label }}</a>
+        {% else %}
+          <span class="dropdown-item disabled">{{ words.label }} <small>({{ words.none }})</small></span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>

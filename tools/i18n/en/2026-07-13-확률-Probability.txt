@@ -1,0 +1,37 @@
+T|Probability
+1|This time, I would like to cover probability and statistics.
+3|Probability and statistics are very important concepts that are used a great deal in AI.
+4|For example, the answers GPT generates are the result of learning from data and predicting the word most likely to come next.
+5|That is why I think you need to understand probability well to get good performance out of a model.
+7|The first thing you meet when learning probability and statistics is the terminology.
+8|Just as it was vectors and matrices in linear algebra, in probability and statistics it is the random variable.
+10|Random variable
+12|Probability quantifies how likely an event is to happen.
+13|Here, we call the event a random variable {1}, and write the probability that {2} happens as {3} or {4}.
+15|For example, there are 6 possible outcomes when rolling a die: 1, 2, 3, 4, 5, and 6.
+16|These numbers are the random variable.
+17|The probability that the die shows 1 is {1} or {2}.
+19|Probability is defined as follows.
+25|Properties of probability
+27|Every probability is between 0 and 1, inclusive.
+33|The probabilities of all the values of a random variable add up to 1. (The events must be independent.)
+39|We will look at the independence of events in the next post.
+40|For now, just understand independence as one event having no influence on whether another event happens, and move on.
+44|The set that collects all possible outcomes, including the 6 above, is called the sample space and is written with the symbol {1}.
+46|With 1 die,
+48|With 2 dice,
+51|Since it contains every possible outcome, {1}.
+53|Venn diagrams of sets
+55|Venn diagrams of complement, union, intersection, and the empty set (null)
+58|Complement
+64|This is the probability that event A does not happen.
+66|Union
+72|This is the probability that event A <b>or</b> event B happens.
+73|We subtract the intersection once because {1} includes the intersection twice.
+75|Intersection
+81|This is the probability that events A <b>and</b> B happen at the same time.
+83|Empty set (null)
+89|This is the probability that no event happens.
+91|Wrapping up
+93|In this post, we looked at the concept of probability, random variables, and sets in probability.
+95|In the next post, let's look at conditional probability and independence.

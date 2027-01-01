@@ -1,0 +1,25 @@
+T|QR Decomposition
+1|In this post, we look at QR decomposition, a method that applies Gram-Schmidt orthogonalization.
+3|QR decomposition
+5|For a matrix {2} with {1}, the matrix {3} can be decomposed into orthogonal vectors and their inner product values.
+11|QR decomposition expresses a matrix {1} as the product of an orthogonal matrix {2} and an upper triangular matrix {3}.
+12|In some cases, only Q is used.
+14|<b>Example)</b>
+15|Let's look at an example of QR decomposition of an m x n matrix {1} with rank 3.
+16|<u>[</u>{1}<u> case]</u>
+17|Let's assume that each {2} inside the matrix {1} is a 3-dimensional vector.
+21|As in the figure above, we make {1} orthogonal with Gram-Schmidt orthogonalization.
+23|Using the orthogonal vectors, we can express each {1} as follows.
+27|({1} is an orthonormal vector, so its magnitude is 1.)
+29|If we call the matrix that collects the orthonormal vectors {1} and the matrix that collects the inner product values {2}, we can write the following.
+35|Here {1} is an m x m matrix, and {2} is an m x n matrix that contains zeros.
+38|If the matrix {1} is a 5 x 3 matrix, its rank is 3, since QR decomposition is only possible in the linearly independent case.
+39|We proceed in the same way as for {1}, but this time we are 2 elements short for {2}.
+40|We can simply fill in random vectors that are orthogonal to {1}.
+41|{1} becomes 5 x 5 and {2} becomes 5 x 3. (In {3}, fill in the upper triangular matrix from the top and then fill the rest with 0.
+42|This gives the figure below.
+46|Since {1}, QR decomposition is possible in the same way as before.
+48|Wrapping up
+50|In this post, we looked at QR decomposition.
+52|I will wrap up the linear algebra posts around here and plan to update them later if there are more concepts to look into.
+53|If you have read the linear algebra posts up to this point, you can say you have covered most of the linear algebra concepts used in AI.

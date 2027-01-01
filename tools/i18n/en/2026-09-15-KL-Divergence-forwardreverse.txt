@@ -1,0 +1,19 @@
+T|KL-Divergence (forward/reverse)
+1|KL-Divergence (KLD), a way to quantify the difference between probability distributions! In AI, we approximate it with parameters! But watch out! KLD is
+2|asymmetric, so you need to pay attention to the order of the variables in the formula! Let's see how they differ!
+6|Actually, before learning KLD, you need to know CE first. <b>Let p be the actual distribution and q the predicted distribution.</b> Then CE is as follows.
+12|The formula above means <b>the amount of information we have when the actual distribution p is predicted with the probability distribution q</b>. The log graph below makes this much easier to understand.
+17|Since we are dealing with probabilities, let's look only at the interval {2} in the graph of {1}. Looking at the log function used in CE from the loss function perspective, when the probability {3} is low (when the prediction is bad), it gives a loss close to infinity, and when the probability is high (when the prediction is good), it gives a loss close to or equal to 0. Moreover, in the interval {4} the log function has an exponential shape and is differentiable, so it is often used in AI.
+21|KLD uses a small trick on CE (the technique of adding 0).
+27|If we move the entropy term defined as {1} to one side in the formula above, it becomes the KLD formula, which expresses <b>the difference in the amount of information of two probability distributions</b>. Probability distributions are written in capital letters, so changing just the notation slightly gives the following.
+33|At the beginning of the post, I said that {1} is the actual (data) distribution and {2} is the approximate distribution. If you have followed the formulas without missing anything, you can see that {3}. Let's look at the meaning of each.
+37|This is the most widely used form of KLD. Forward KLD tries to match probability distributions from a macroscopic point of view. That is, {1} shows how much the approximate distribution {3} differs from the actual distribution {2}. As a figure, it looks like this.
+39|Forward KLD
+42|As in the figure, forward KLD leads to an approximation Q that covers the whole probability distribution.
+46|Reverse KLD tries to match probability distributions from a microscopic point of view. {1} shows how much the actual distribution {3} differs from the approximate distribution {2}. As a figure, it looks like this.
+48|Reverse KLD
+51|Reverse KLD leads Q to concentrate its approximation on the peak with the highest probability density.
+53|Note) Jensen-Shannon Divergence (JSD)
+55|JSD is a concept for people who say, "I don't want to care about things like the above!" JSD is the average of forward KLD and reverse KLD, meant to remove the asymmetry of KLD.
+61|Wrapping up
+63|In this post, we looked at the concept of KLD, which is used a lot when approximating probability distributions. If you take anything apart slowly, the concepts are not that hard; it is just the notation that is a little confusing. (There are always exceptions.)

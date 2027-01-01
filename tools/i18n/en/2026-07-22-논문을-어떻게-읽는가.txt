@@ -1,0 +1,42 @@
+T|How Do I Read a Paper? (w. OpenReview)
+1|When reading papers from top-tier conferences..
+3|Here is the way I recommend reading a paper.
+5|When OpenReview is available
+7|First, look at the title and guess what kind of paper it will be.
+8|Skim through the figures.
+9|Read the abstract and check which problem was solved and how. -› Written in the later part of the Introduction
+10|Think about why this problem was addressed. -› Written in the early to middle part of the Introduction and in Related Works
+11|Look at OpenReview to see how the reviewers evaluated it. -› Makes it easy to see the authors' contribution
+12|Summarize the key contributions and weaknesses. -› Gives you a feel for how much contribution your own papers will need and where they will be attacked
+13|Read the main text and work out the research trends. -› Understanding the flow is a must
+15|After steps 1~6, if you run the provided code yourself and read the core code line by line, you will understand the paper much better.
+16|Having read many papers, I think the easiest way to understand one is to <b>spend a lot of time and do a lot of thinking</b> while reading it.
+17|Even if the thoughts seem useless, digging into the paper with questions like "What is this?" and "Why did they do it?" deepens your understanding.
+19|That said, quite a few papers, even top-tier ones, do not show or explain why the problem they define is a problem, or why they had to use such a method, so it is also important to read many papers in a balanced way. (Papers like these usually have quite low citation counts.)
+21|When OpenReview is not available
+28|After reading the Introduction, check what the authors' contribution is. (With 99.99% probability, the authors state their contribution explicitly.)
+29|If there is a Related works section, read it and check how existing research has developed and which part this paper wants to address.
+30|Read the Method and check what idea the authors came up with. (It is even better to think about why they came up with it.)
+31|Read the Experiments and check how the experiments were set up.
+33|How to read OpenReview
+35|Most top-tier conferences use OpenReview + double-blind review. (Double-blind: the authors and reviewers do not know each other's identity.)
+37|As an example, I will use whichever paper appears first on the ICLR 2026 papers page.
+41|<b>TL;DR:</b> This is a one-line summary, so let's read it. (Apparently it is slang for Too Long; Didn't Read.)
+42|<b>Primary Area:</b> When submitting a paper, authors choose one of the research areas given by the conference.
+46|<b>Paper Decision:</b> Whether the paper was accepted
+47|<b>~~~ by Area Chair xxx:</b> The chair in charge of the paper's research area refers to the reviewers' reviews, decides whether to accept the paper, and <b>explains why</b>
+51|Note) Some conferences also show the history of changes in the reviewers' scores, as above.
+55|Breaking down the structure of the first reviewer's review gives the following.
+57|<b>Evaluation criteria:</b> Most top-tier conferences evaluate a paper on three things.
+58|Importance of the research (whether it will be meaningful to later researchers)
+59|Presentation (whether it is written clearly and logically)
+60|Novelty (how original the idea is, and the authors' contribution)
+61|<b>Strengths:</b> The parts where the paper's claims are meaningful.
+62|<b>Weaknesses:</b> The parts of the paper that need more explanation or do not hold together logically.
+63|<b>Questions:</b> Mostly requests to fill in what is lacking (with explanations or extra experiments), requests to clarify something written vaguely, or questions about whether a claim in the paper is actually correct ‹- If you cannot answer well here, the paper is rejected in most cases.
+64|<b>Rating:</b> A score for whether this paper should be accepted or not. (Borderline scores are common. They mean something like "It's ambiguous, but it'd probably be fine either way (accepted/rejected)?" In such cases, the chair's judgment seems to decide the outcome.)
+65|<b>Code of Conduct:</b> In most cases the code is public, so reviewers also run it to see whether the experimental results can be reproduced.
+69|The authors respond to the reviewers' attacks(?) with their thoughts and show the parts of the paper that have been (or will be) revised.
+73|The reviewers look at the authors' answers to their questions and give their evaluation.
+75|In most cases, 3~4 reviewers review one paper.
+76|The reviewers include some of the people who published papers the previous year, professors, and people working in the field, so I strongly recommend reading their reviews.

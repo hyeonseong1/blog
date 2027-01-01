@@ -1,0 +1,18 @@
+T|Gauss-Jordan Elimination
+1|In this post, we look at Gauss-Jordan elimination, one of the ways to solve {1}.
+3|The idea behind this operation is to build an identity matrix.
+5|For example, we turn equations like {1} into the form {2}.
+7|Gauss-Jordan elimination
+13|Solving a system of linear equations like this with Gauss-Jordan elimination goes as follows.
+15|Build the augmented matrix.
+21|Multiply both sides by a nonzero constant.
+27|Add or subtract the scaled row to or from another row.
+33|Swap rows. (optional)
+34|Repeat steps 2 to 4 until the identity matrix appears.
+44|Therefore {1}.
+46|Another example (solving a system of linear equations with 3 variables)
+56|As an augmented matrix:
+152|Therefore
+158|Wrapping up
+160|In this post, we looked at Gauss-Jordan elimination.
+162|In the next post, we look at the inverse matrix, determinant, trace, and least squares.

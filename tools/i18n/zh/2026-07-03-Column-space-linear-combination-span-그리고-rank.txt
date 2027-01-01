@@ -1,0 +1,64 @@
+T|Column space：linear combination、span 与 rank
+1|本文将介绍理解 column space 所需的 linear combination、span 和 rank。
+3|此外还会介绍几种有意义的矩阵。
+5|Linear combination (线性组合)
+7|Linear combination 是指将各个向量乘以标量后相加。
+13|Linear combination 的含义是，通过给定向量乘以标量再相加，在这些向量所 <b>span 的子空间</b>内表示新的向量。
+17|向量所 span 的空间是什么？
+18|来看下面的例子。
+20|假设有向量 x、y、z。
+26|如果把它们各自看作三维坐标中的点，就可以通过标量倍数表示三维坐标中的所有点。
+27|用 linear combination 表示如下。
+33|将向量 {1} 能够表示的范围可视化，如下所示。
+37|像这样，<b>如果某个向量可以用已有向量的 linear combination 表示，就说它在这些向量的 span 中。</b>
+38|把向量堆叠起来就是矩阵，所以矩阵也使用 span 的概念。
+39|此时，矩阵 A 所 span 的范围记作 {1} 或 {2}。
+41|不过，并不总能保留所有向量的信息。
+42|向量的 span 与所经过矩阵的 column 数量有关。特别是，只有像上面的向量 x、y、z 那样 linearly independent (线性无关) 的向量做 linear combination，才能完整表达维度信息。
+46|Linearly independent 的定义如下。
+48|对于 N 个非零向量 {1}，
+54|如果满足上式的 linear combination 系数 {1} 为 {2}，则这些向量 linearly independent。
+56|意思是说，对某个向量做标量倍数也得不到其他向量时，才是 linearly independent。
+58|Linearly independent 的代表性例子是 orthogonal vector (正交向量)。
+60|顺便一提，如果某个向量是构成某个空间的必要成分，就称它为基向量。
+64|Rank 是矩阵中 linearly independent 的 column (或 row) 的数量。
+66|我们通过下面的例子来理解。
+67|矩阵 A 的 rank 为 {1}。
+73|矩阵 B 的 rank 为 {1}。
+79|矩阵 C 的 rank 为 {1}。
+85|有点感觉了吗？
+86|如果任何向量乘以标量都无法表示其他向量，就是 linearly independent。
+87|数一数有多少个 linearly independent 的向量，这个数就是矩阵的 rank。
+89|接下来整理 rank 的性质和术语。
+91|Rank 的性质
+94|如果 column 之间 linearly independent，转置后 column 变为 row，而在这一过程中 linearly independent 的性质得以保留，因此成立。
+101|由上式可知 {1}。
+103|与 rank 相关的常用术语
+106|当 row 数 ‹ column 数时，{1}
+109|当 row 数 › column 数时，{1}
+111|full rank (square matrix 时)
+112|当 row 数 = column 数时，{1}
+117|各种矩阵
+119|1. 单位矩阵 (identity matrix)
+121|对于某个矩阵 A，
+127|满足上式的矩阵 {1} 称为单位矩阵。
+129|2. 逆矩阵 (inverse matrix)
+131|对于某个矩阵 A，与其相乘得到单位矩阵 ({1}) 的矩阵称为逆矩阵。
+137|3. 对角矩阵 (diagonal matrix)
+139|对于某个矩阵 A，若矩阵的对角线上有 1 个以上的非零元素，则称之为对角矩阵 ({1})。
+145|这样的也是对角矩阵
+151|4. 方阵 (square matrix)
+153|对于某个矩阵 A，row 与 column 数量相同的矩阵称为方阵。
+156|5. 正交矩阵 (orthogonal matrix)
+158|对于方阵 A，若各 <b>column vector 相互正交且大小为 1</b>，则称之为正交矩阵 ({1})。
+160|请注意这里大小为 1。
+161|{1}，并且 Q 的每个 column vector 的大小均为 1。
+163|矩阵乘法依次就是行与列的内积。
+164|由于不同列之间的内积为 0，因此下式成立。({1})
+166|此时，两边同时乘以 {1}，
+172|就得到这个结果。
+174|这一结果的好处是，可以用转置矩阵代替计算复杂的逆矩阵。
+176|结语
+178|本文介绍了从矩阵线性变换的角度来看非常重要的 column space。
+179|这些概念是线性代数中最重要的基础，务必理解后再往下学习。
+181|下一篇文章将介绍用于求解的 null space 以及矩阵的线性变换计算。

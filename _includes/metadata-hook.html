@@ -1,0 +1,36 @@
+<!-- 한글 글꼴(Pretendard)과 옮겨 온 글에 필요한 모양 -->
+{% unless page.code == 'ja' or page.code == 'zh' %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+{% endunless %}
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+<!-- 같은 쪽의 다른 언어 주소 -->
+{% for a in page.alts %}
+<link rel="alternate" hreflang="{{ a[0] }}" href="{{ a[1] | absolute_url }}">
+{% endfor %}
+<!-- 고른 언어 기억하기: 다른 언어를 고른 사람이 한국어 쪽에 오면 번역으로 보내고, 번역이 없으면 그렇다고 알려 줍니다. -->
+<script>
+  (function () {
+    var now = {{ page.code | default: 'ko' | jsonify }}, alts = {
+      {%- for a in page.alts -%}{{ a[0] | jsonify }}: {{ a[1] | relative_url | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    }, missing = { en: {{ site.data.i18n.site.en.missing | jsonify }}, zh: {{ site.data.i18n.site.zh.missing | jsonify }}, ja: {{ site.data.i18n.site.ja.missing | jsonify }} };
+    function get(s) { try { return window[s].getItem('blog-lang'); } catch (e) { return null; } }
+    function set(s, v) { try { window[s].setItem('blog-lang', v); } catch (e) {} }
+    var want = get('sessionStorage') || get('localStorage');
+    if (now !== 'ko') {
+      set('sessionStorage', now);
+    } else if (want && want !== 'ko' && alts[want]) {
+      location.replace(alts[want] + location.search + location.hash);
+    } else if (want && missing[want] && {{ page.layout | jsonify }} === 'post') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var p = document.createElement('p');
+        p.className = 'tr-note'; p.lang = want; p.textContent = missing[want];
+        var c = document.querySelector('article .content');
+        if (c) c.before(p);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-lang]');
+      if (a) { set('localStorage', a.dataset.lang); set('sessionStorage', a.dataset.lang); }
+    });
+  })();
+</script>

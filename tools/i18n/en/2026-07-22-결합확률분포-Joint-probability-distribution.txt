@@ -1,0 +1,36 @@
+T|Joint Probability Distribution
+1|In this post, we look at joint probability distributions.
+3|Joint probability distribution
+5|The joint probability of random variables x and y is as follows.
+11|Properties of joint probability distributions
+15|Example)
+16|For the set of random variables {1}:
+26|Computing the joint probability
+30|How to find the joint probability of two variables (continuous random variables)
+40|Note that the above is for finding the probability from a continuous probability density function.
+41|For continuous random variables, the probability density function ({1}) uses the integral sign {2}, and for discrete random variables, the probability mass function {3} uses the summation sign {4}.
+45|The probability density function {1} of X is
+51|The probability density function {1} of Y is
+59|For discrete random variables)
+60|They are independent if the probability mass function satisfies {1}.
+62|For continuous random variables)
+63|They are independent if the probability density function satisfies {1}.
+71|or
+77|Expected value
+79|When a pmf {3} or pdf {4} is defined for random variables {1} and {2}, the expected value of the function of interest {5} is found as follows.
+85|Covariance
+91|It can be written simply as below.
+97|Correlation coefficient
+103|The correlation coefficient has two properties.
+104|If a and c are both positive or both negative, {1}
+105|For random variables X and Y, the correlation coefficient satisfies {1}, and when there is no correlation, {2}. (Caution: {3} does not mean independence.)
+106|{1} or {2} is equivalent to {3}, with {4} or {5}. (where {6})
+108|Bivariate normal distribution
+116|Sample statistics
+117|Sample mean: {1}
+118|Variance of the sample mean: {1}
+119|Note) As the sample size {1} grows, the variance of the sample mean shrinks, so the peak of the distribution becomes sharper.
+123|Wrapping up
+125|In this post, we looked at joint probability distributions.
+127|Apart from finding probabilities by way of the marginal probability, there was nothing particularly unusual about them.
+129|In the next post, we look at point estimation.

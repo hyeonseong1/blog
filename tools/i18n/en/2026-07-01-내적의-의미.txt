@@ -1,0 +1,67 @@
+T|What the Inner Product Means and How to Interpret It
+1|The inner product plays a big role in AI, and its meaning is just as important.
+2|The Transformer paper, a cornerstone of modern AI, was also built on the inner product. (self-attention)
+8|What the inner product means
+10|In AI, the inner product seems to be used for two main purposes.
+12|Measuring the similarity between data (vectors)
+13|Compressing data (vectors)
+15|The first, as used in the Transformer, quantifies the semantic relationship between data as a scalar through the inner product.
+16|What this means is that if, among 10 data points, the inner product of points 1 and 3 is larger than the inner products of point 1 with points 2 and 4 to 10, then points 1 and 3 are closer in meaning.
+17|In short, <b>the value of the inner product (a scalar) is how AI grasps the semantic relationship between data</b>.
+19|As for the second, if data is n-dimensional (that is, it has n features), it can be compressed by projection into m dimensions, where m ‹ n.
+20|This can help when high-dimensional data is hard to learn because the model's capacity is small.
+21|A model's capacity is its ability to learn, and it is determined by factors such as the number of parameters, the number of layers, the normalization technique, and the loss function. (Complex data needs a complex model, and simple data needs a simple one.)
+22|There are related concepts such as scalability and simplicity, but let's leave that theory for a later post.
+23|In any case, the second use appears in feature engineering, where people model features by hand, and in data compression for communications.
+25|In this post, I focus on the first use and try to interpret its meaning.
+27|The inner product is a way to quantify the similarity between data!
+29|Suppose there are vectors u and v on a 2-dimensional plane.
+37|The inner product of the two vectors is as follows.
+43|This means the similarity between vector u and vector v is 5.
+45|Now, what happens if we take the inner product of u with a vector ({1}) that has the same magnitude as v but differs more in direction from u?
+46|Since the inner product quantifies the similarity between data, we can expect a smaller value.
+47|We can confirm this by actually computing it.
+53|The inner product of u and w is -1, which is indeed smaller than 5, the inner product of u and v.
+55|Let's also check it in a figure.
+59|Here the difference in similarity is easier to see at a glance.
+61|Why is it important to express the relationship between vectors with the inner product?
+62|We are only looking at 2-dimensional data now, but real-world data is high-dimensional: 20 dimensions, 30 dimensions, and so on.
+63|It is hard to visualize such data in a way humans can understand, so grasping its spatial information is close to impossible.
+64|That is why, when we extend to N-dimensional data, we use the inner product to combine the semantic information of the data well.
+66|One question
+68|The figure shows that the inner product changes with direction.
+69|But this raises a question.
+71|Then, for similar or identical directions, isn't the inner product affected only by the magnitudes of the vectors?
+73|That's right.
+74|But what this means depends on how it is used.
+76|If it is clear that definite features matter, large vectors are given high weights.
+77|If certain, clear information dominates over many minor pieces of information, AI learns in the direction of increasing vector magnitude.
+79|If you only care about the relationships between data, you make the vector magnitudes similar.
+80|When contextual relationships are the most important information, as in natural language processing, the vector magnitudes are made similar so that the model focuses on direction.
+81|The layer normalization used in the Transformer is a representative example.
+83|As we have seen, the inner product starts from the idea of similarity between data and has many uses.
+84|I think the inner product is the most important concept in linear algebra.
+86|Recent offline RL papers tend to look only at the direction of data or try to approximate a probability distribution well, but I like the approach of looking at both direction and magnitude at once with the inner product. (e.g. flow q-learning)
+88|How to compute the magnitude of a vector (norm)
+114|Since the 2-norm is used most often, unless noted otherwise the 2-norm is written as {1}, with the subscript omitted.
+136|The meaning of each is shown in the figure below.
+140|Norms are often used in the regularization terms of loss functions.
+142|Good to know
+144|There are an algebraic way and a geometric way to find a projected vector.
+145|Let's find the projected vector for the following vectors.
+151|We need to find the red vector.
+155|1. Algebraic method
+157|Definition of the inner product
+163|The red vector is {1}, so
+170|therefore the red vector is
+176|2. Geometric method
+178|In a figure, it looks like this.
+182|It can be understood as vector v scaled by {1}. ({2} is a scalar. Note whether there is an underline.)
+184|Using the fact that the two vectors are orthogonal, we can set up the following equation.
+190|Since orthogonal vectors have an inner product of 0, ({1}=0)
+196|solving the equation gives
+202|the same result as the algebraic solution.
+204|Wrapping up
+206|This post is probably easier to follow if you already know the basic concepts to some extent.
+207|It may have been a bit rambling, but I wanted to convey that the inner product is important for grasping the semantic relationships between data.
+209|In the next post, we cover how to interpret matrices, which are essential for processing data in parallel.

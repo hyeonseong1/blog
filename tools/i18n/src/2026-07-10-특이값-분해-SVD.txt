@@ -1,0 +1,26 @@
+T|특이값 분해 (Singular Value Decomposition, SVD)
+1|PCA에 이용되는 eigen value decomposition은 정사각행렬이면서 symmetric한 경우에만 수행할 수 있는 방법이었다.
+3|이러한 단점을 해결하기 위해, 이번 포스트에서는 정사각행렬이 아니고 symmetric하지 않은 행렬에도 고윳값 분해와 비슷하게 수행할 수 있는 방법인 특이값 분해 (singular value decomposition, SVD)를 다루고자 한다.
+7|SVD는 m x n 행렬을 직교행렬과 대각행렬의 곱으로 분해하는 방법이다.
+13|{1}는 m x m orthogonal matrix (직교 & 크기=1)를 의미하며 {2}의 고유벡터들을 원소로 갖는다.
+14|{1}는 {2}의 특이값을 대각성분에 담고있는 m x n 행렬이다.
+15|{1}은 n x n orthogonal matrix (직교 & 크기=1)를 의미하며 {2}의 고유벡터들을 원소로 갖는다.
+17|특이값은 {1}이나 {2}의 고윳값에 루트를 씌운 것을 의미한다.
+18|크기 순서대로 데이터의 중요도를 나타낸다.
+20|SVD는 eigen value decomposition을 모사하기 때문에 {1}의 형태와 같게 m x n 행렬에서도 분해가 가능하도록 맞춰준 것이다.
+21|어떻게 하냐면, 고윳값, 고유벡터를 구하고 남는 칸들은 0으로 채워버린다.
+23|SVD가 어떻게 eigen value decomposition을 표방하는지 수식으로 알아보자.
+25|SVD는 {1}와 {2}의 곱은 symmetric하고 square matrix라는 점에서 시작한다.
+26|{1}의 경우,
+32|Eigen value decomposition처럼 {1} 꼴로 분해가 된다.
+40|이 역시도 eigen value decomposition처럼 {1} 꼴로 분해가 된다.
+42|Eigen value decomposition과 SVD의 차이점은 고윳값과 특이값이다.
+44|한가지 더
+46|SVD는 eigen value decomposition을 일반화한 것이기 때문에 고윳값과 고유벡터를 구하는 꼴로도 나타낼 수 있다.
+52|에서 {1}이므로 ({2} orthogonal matrix)
+58|단, 행렬이므로 {1}꼴이 아니라 {2}꼴이다.
+60|선형 변환 관점에서 보면,
+66|x를 선형변환해도 방향이 바뀌지 않고 크기만 변한다는 의미로 해석할 수 있다.
+68|마무리
+70|지금까지 선형대수에서 자주 쓰이는 방법들과 기본 개념에 대해서 알아보았다.
+72|열심히 공부하고 자기것으로 만들기 바라며 선형대수 관련하여 AI에서 잘 활용할 수 있기 바란다.

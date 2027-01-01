@@ -1,0 +1,36 @@
+T|[Image-based RL] DrQ-v2: How RL Experts Design Their Agents
+1|In this post, I introduce DrQ-v2, the follow-up to DrQ, which improved performance in image-based RL by using augmentation. I introduced DrQ in the previous [post]{1}.
+3|Paper title [ICLR 2022]
+11|One-line summary: Image augmentation was applied to the Q-function to make it robust to noise from pixel changes in the image.
+15|The earlier work showed whether image augmentation is effective for existing techniques without even changing the hyperparameter settings. The follow-up focuses on changing various things in the earlier work to push performance as high as possible. The changes from DrQ to DrQ-v2 can be summarized as follows.
+17|Change of RL backbone: SAC {1} <b>DDPG</b>
+18|Amplifying the reward signal with <b>multi-step return</b>
+19|Adding <b>bilinear interpolation</b> to random shift, the main augmentation technique
+23|Since many techniques were added and modified, we can naturally expect the ablation study to be important.
+25|DrQ-v2 model architecture
+30|1. Change of RL backbone: SAC {1} DDPG
+32|To compute the TD-error better and give a clear reward signal while reducing the computational cost, they chose DDPG rather than SAC (SAC's computation is complex because it also has an entropy term in addition to the TD-error). DDPG also has the advantage that n-step return is simple to apply. They also applied a technique called clipped double Q-learning, which trains 2 Q-functions and uses the lower value of the two, so it eases reward overestimation. When the transition is {1}, the loss function is as follows.
+38|Here {1} means the 1 and 2 of {2}, and {3} is usually used to add variability (noise) around a certain value; here it is used as {4}, and {5}. {6} and {7} are the slow moving weights of the Q target network (think of them as storing the parameters before the parameter update). {8}. Finally, the TD target {9} is as follows.
+44|The policy function is trained to maximize the Q-function.
+50|2. Amplifying the reward signal with multi-step return
+52|As already mentioned, when the transition is defined as {1}, multi-step return uses n steps of rewards, as in {2}.
+54|3. Adding bilinear interpolation to random shift, the main augmentation technique
+56|As in DrQ, padding is added to an 84 x 84 image and the image is randomly cropped, but there is a difference in the method. In DrQ the shift is an integer, while in DrQ-v2 it is a real number. For example, suppose the original image is shifted 1.3 pixels to the left. The pixel is then made from 0.3 times the pixel value when shifted 2 pixels to the left and 0.7 times the value when shifted 1 pixel to the left. Bilinear interpolation is a very basic technique in image processing, and as a figure it looks like this.
+63|In AI training, the learning rate is usually fixed or gradually reduced by annealing. In RL, the more the agent is made to keep finding new actions, the more unstable training becomes, so the learning rate is often reduced. From this point of view, DrQ-v2 uses the following linear decay {1}.
+69|{1} gradually decreases over {2} time steps from {3}, which is the standard deviation and exploration rate, to {4}.
+73|DrQ-v2 used a replay buffer 10 times larger than DrQ's. For the other hyperparameters, it used a learning rate 10 times smaller, a smaller mini-batch size, and so on. Other hyperparameters were changed too, but these 3 are said to affect performance the most.
+75|Experimental results
+79|Figure 1: (Left 2): Average performance results across 12 challenging tasks. (Right 2): Performance on the Humanoid Walk, previously unsolved with model-free methods.
+82|Unlike existing algorithms, DrQ-v2 successfully performs not only easy tasks but also medium and hard ones. The authors also mention that, along with this improvement in performance, the wall-clock time, the actual time taken to finish training, decreased as well, demonstrating the superiority of the proposed model.
+86|Figure 3: (a) High performance with fewer samples. (b) Total training time.
+89|The figure above shows that DrQ-v2 achieves better performance with fewer samples. By the design of the experiment, the upper limit of the reward is 1000, and DrQ-v2 even comes close to 1000. We can also see that DrQ-v2 is overwhelmingly faster in total training time.
+91|Comparison with model-based RL
+93|Figure 4: (a) High performance with fewer samples. (b) Total training time.
+96|DrQ-v2 has not yet completely surpassed the performance of Dreamer-v2, which is model-based RL, but it has the advantage of a greatly improved training time. Improving the performance was left as future work.
+103|The ablation study covers only the elements that played the most important role in building DrQ-v2. There are 4 of them: (a) RL backbone, (b) n-step returns, (c) replay buffer size, and (d) exploration scheduling. The experimental environments were set at three different difficulty levels.
+105|In (a), performance drops sharply when the backbone of DrQ-v2 is changed to SAC. The authors infer that the reason is SAC's entropy term. They infer that it tends to collapse early in some cases, so the agent explores less to find the optimal action. Indeed, result (a) shows that DDPG, which takes a simple exploration strategy, performs better.
+107|In (b), the picture is not entirely consistent, but in most tasks performance improved dramatically when n-step returns were applied instead of 1-step return. Since SAC has the inefficiency of having to compute the entropy several times when computing n-step returns, DDPG, whose Q-function is relatively simple to compute, was adopted.
+109|In (c), using a large replay buffer gives better performance. The authors hypothesized that a large replay buffer plays an important role in avoiding the catastrophic forgetting problem. When the initial state distribution is diverse, as in the Reacher and humanoid tasks, a larger memory is needed to hold more possible actions.
+111|Finally, (d) compares the performance of fixing the exploration noise at 0.2 with gradually reducing it from 1.0 to 0.1. The authors explain that large exploration noise early on has a kind of boosting effect that helps find the optimal action. This exploration scheduling is said to be useful on the humanoid tasks, which are hard.
+113|Wrapping up
+115|DrQ-v2 redesigns or replaces several modules of DrQ, so it does not seem to have great novelty, but it is a meaningful paper on how to combine modules to maximize performance. When designing an image-based RL agent, it gives insight into when and how much each module should be used.

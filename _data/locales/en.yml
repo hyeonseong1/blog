@@ -1,0 +1,4 @@
+# 테마의 기본 문구를 쓰되, 글 아래의 CC BY 안내는 뺍니다.
+copyright:
+  license: { template: false }
+  brief: false

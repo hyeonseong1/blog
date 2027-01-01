@@ -1,0 +1,47 @@
+T|Gram-Schmidt Orthogonalization
+1|In this post, we look at Gram-Schmidt orthogonalization, a way to make vectors orthogonal.
+2|This method is used later in mathematical techniques that turn a matrix into a form that is easier to handle, such as QR decomposition.
+4|Why does orthogonality matter?
+6|The reason is that <u>transposing an orthogonal matrix gives its inverse</u>. (The vectors must have magnitude 1.)
+7|The matrices we deal with in real experiments and work are hard or impossible to invert for various reasons, such as having decimal values or a very large number of elements.
+8|(In fact, Gauss-Jordan elimination requires a computational cost of {1}.)
+9|So orthogonal matrices, whose rows or columns are orthonormal vectors, are extremely useful.
+10|<b>orthonormal vector:</b> a vector with magnitude 1 that is orthogonal to the others
+11|<b>orthogonal matrix:</b> a matrix whose elements are orthonormal vectors
+13|Gram-Schmidt orthogonalization
+15|Let's look at the formula first and then work out the principle.
+16|Suppose we have {2} different linearly independent {1}-dimensional real vectors.
+17|Gram-Schmidt orthogonalization is a technique for making linearly independent vectors orthogonal to one another, so we need a reference.
+19|1. Setting the reference
+25|2. Invertible transformation
+31|Here {1} determines the magnitude and {2} determines the direction.
+32|We rearrange it as follows and use that.
+38|(Note: Norm means the 2-norm.)
+40|3. Finding a vector perpendicular to the rest
+42|Since {1} and {2} are perpendicular to each other, we can think of the plane that these vectors span.
+43|Then we just make {1} a vector perpendicular to that plane.
+56|The rest can be found in the same way.
+66|4. Normalizing to magnitude=1
+72|Why are they perpendicular?
+74|Let's look at the process of Gram-Schmidt orthogonalization from a geometric point of view.
+76|First, we set a reference and made a vector perpendicular to it.
+77|As a figure, this looks like the following.
+81|We made the red vector, which has the same direction as the reference and whose magnitude reaches the foot of the perpendicular dropped from {1}, and subtracted it from {2} to get {3}, the perpendicular vector.
+82|One thing to note is that {1} is drawn in 2 dimensions only because of the limits of visualization, and that every vector spans within {2} dimensions.
+83|That is, in the figure {1} seems to span a dimension outside {2}, but it actually spans within {3} dimensions.
+84|So far, this is easy.
+86|The next part is a little more complicated.
+87|We need to make a vector perpendicular to the plane formed by two vectors.
+91|If we find the vector that lies with {1} and {2} and whose length reaches the foot of the perpendicular dropped from {3}, and subtract that vector from {4}, we get a vector perpendicular to the other two. (I did not draw the figure well, but it is conceptually right.)
+92|In the figure, {1} is the vector we are looking for, and {2}.
+93|So we need to express {1} in terms of {2} to be able to compute it.
+95|This can be solved with least squares.
+96|Put simply, since the yellow vector and the blue vector in the figure are perpendicular, we use the property that their inner product is 0 and rearrange for one variable.
+97|For a detailed explanation, see the least squares part of [{2}]{1}.
+99|For the remaining vectors, simply repeating the same steps makes them orthogonal.
+100|From {1} on, it becomes a solid or a higher dimension rather than a plane, so it cannot be visualized, but you can simply think of it as several vectors on one plane that are perpendicular to each other.
+101|So Gram-Schmidt orthogonalization can be written as the following simple formula.
+109|Wrapping up
+111|In this post, we looked at Gram-Schmidt orthogonalization.
+112|It is easy if you memorize the formula, but interpreting its meaning properly was not.
+114|In the next post, we cover QR decomposition, which uses Gram-Schmidt orthogonalization.

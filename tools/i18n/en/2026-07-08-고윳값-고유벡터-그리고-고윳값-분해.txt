@@ -1,0 +1,49 @@
+T|Eigenvalues, Eigenvectors, and Eigenvalue Decomposition
+1|In this post, we look at eigenvalues, eigenvectors, and eigenvalue decomposition, the highlight of linear algebra.
+3|Eigenvalues and eigenvectors
+5|For a square matrix {1},
+11|the {1} that satisfies this is called an eigenvalue, and the nonzero vector {2} is called an eigenvector.
+13|What eigenvalues and eigenvectors mean
+15|Looking at eigenvalues and eigenvectors from the linear transformation perspective,
+16|the important point is that even when a vector is linearly transformed by the matrix {1}, it is transformed only along the line that represents the original vector.
+18|From the function perspective,
+19|if no eigenvalue is 0, the input and output correspond one to one.
+20|If even one eigenvalue is 0, the input and output do not correspond one to one.
+22|Finding eigenvalues and eigenvectors
+28|Once we find the {1} that satisfies this, the eigenvectors are easy to find right away.
+30|Since we need to find a vector {2} with {1}, for {3} we just find {4}.
+32|Example)
+38|Let's find the eigenvalues and eigenvectors of this matrix.
+44|Solving the equation above, {1} is
+50|these values. The eigenvectors satisfy
+56|or
+62|these equations, so we just find such a vector {1}.
+63|Therefore the eigenvectors are
+69|these.
+71|Eigenvalue decomposition
+73|We have a 2x2 matrix {1}.
+74|Let's assume that the matrix {1} has 2 distinct eigenvalues and 2 eigenvectors.
+76|The definition of eigenvalues and eigenvectors is as follows.
+82|Using matrix notation, the equations above can be written as follows.
+88|Rearranging the equation above for {1}
+94|gives this.
+95|The final formula is the eigenvalue decomposition.
+97|Applications of eigenvalue decomposition
+99|1. Easily computing the {2}-th power of the matrix {1}
+105|2. Finding the inverse of the matrix {1}
+111|3. Finding the determinant of the matrix {1} (the product of the eigenvalues)
+117|4. The trace of the matrix {1}
+123|5. rank deficient {1} {2} there is at least one eigenvalue equal to 0
+125|5-1. The eigenvalues of {1} = the eigenvalues of {2} {3}
+131|5-2. If {1} is an orthogonal matrix, {2}
+137|Squaring both sides gives the form {1}.
+143|A special case of eigenvalue decomposition
+145|For a symmetric matrix {2} with {1}, the following holds.
+151|We have {1} and {2}.
+152|Since {1} and {2},
+166|if we let {1}, we get {2}.
+167|Since the commutative law holds, {1} can only be a diagonal matrix. (Looking at each element, {2} must hold.)
+168|Also, if the eigenvectors are unit vectors, {1} holds.
+174|Wrapping up
+176|In this post, we looked at eigenvalues, eigenvectors, and eigenvalue decomposition.
+178|In the next posts, we look at PCA and SVD, which apply this material.

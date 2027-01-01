@@ -1,0 +1,61 @@
+T|Confidence Level and Confidence Interval
+1|In this post, we look at the confidence level and confidence interval, which describe how confident we can be that a sampled probability is the true one.
+3|Before looking at the confidence level and confidence interval, let's look at precision, which refers to how densely the samples from point estimation are packed.
+5|Precision
+7|Probability is mostly used to see how well sampled data fits its purpose, that is, how accurate the values are.
+8|This is called accuracy, and there are distinctions within accuracy too.
+10|Accuracy and precision
+13|In the figure above, row 1 is the case of high accuracy and row 2 is the case of low accuracy.
+14|Precision comes in when we describe what distribution the samples with a given accuracy have.
+15|High precision means that the data is concentrated in a particular interval.
+17|-About the figure-
+18|Row 1, column 1 is the case of high accuracy and high precision.
+19|Row 1, column 2 has high accuracy, but the samples are spread out, so the precision is low.
+20|Row 2, column 1 has low accuracy but high precision, so the samples are concentrated in a particular interval.
+21|Finally, row 2, column 2 has both low accuracy and low precision, so the samples are distributed almost at random.
+23|In this way, precision is an indirect indicator of how accurate and reliable a sampling method is.
+25|Confidence level (confidence interval)
+27|When the distribution is normal and the parameter {1} is known
+29|In probability and statistics, this means an interval estimate in which the parameter is expected to lie, based on the sampling probability.
+30|For example, suppose that in a country with a population of 50 million, we surveyed the ages of a sample of about 100,000 people.
+31|If teenagers made up 15%, and we can say with 95% probability that teenagers account for 15% of the 50 million, the confidence level in this case is 95%.
+33|Confidence is related to precision: the wider the confidence level, the higher the confidence but the lower the precision, and the narrower the confidence level, the lower the confidence but the higher the precision.
+35|The basic properties of a confidence interval are as follows.
+36|The parameter follows a normal distribution.
+37|The standard deviation of the parameter is known.
+39|Let the actual value be {1}.
+40|The random variable that estimates it is {1}.
+41|Regardless of the number of samples, the sample mean {1} can be expressed with the mean {2} and the standard deviation {3}.
+43|The sample mean {1} is found as follows.
+49|The confidence level is usually written as follows.
+55|Rearranging the formula above for {1}
+63|gives this, which means that the probability that the sample mean {2} lies in the interval {1} is 95%.
+64|The number 1.96 is an approximation of the {1} value that corresponds to the 95% interval of the normal distribution.
+65|For reference, 2.58 is used for 99%.
+67|If you want to use a {1}% confidence interval, it can be expressed as follows.
+75|As a figure, it looks like this.
+77|Note 1) If {1} is already known, the sample size {2} can be found in reverse.
+83|Note 2) For numbers such as 1.96, use the table below. For example, to find the (100-5)% confidence interval, look up 0.05/2=0.025. (1.96
+89|Note 3) So far we have only found two-sided confidence intervals. For a one-sided confidence interval, use {1} as it is without dividing it by 2. This finds the confidence of being within an upper or lower bound, not of being within an interval.
+91|When the parameter {1} is unknown (when n is large)
+93|Meanwhile, when {1}, the sample size is classified as large, and in this case {2} is found slightly differently.
+94|As {1} grows, it converges to the standard normal distribution by the CLT, so we can use the standard normal distribution.
+100|The confidence interval is as follows.
+106|t Distribution: when the distribution is normal and the parameter {1} is also unknown (when n is small)
+108|When the population follows a normal distribution but {1} is unknown and the sample size is small, {2}, we use the t distribution.
+114|{1} follows a t distribution with {2} degrees of freedom.
+116|The properties of the t distribution are as follows.
+117|The {1} curve is bell-shaped and symmetric around 0.
+118|Its variance is larger than that of the standard normal curve.
+119|As the degrees of freedom {1} grow, the variance shrinks.
+120|If {1}, the t distribution converges to the standard normal distribution.
+122|The t confidence interval is written as follows. (Very similar to z)
+128|See the table below for the t interval.
+132|When the distribution is not normal and the parameter {1} is also unknown (when n is large)
+134|In this case too, as {1} grows it converges to a normal distribution by the CLT, so we can use the normal distribution.
+135|I summarized the CLT in an earlier post.
+137|Wrapping up
+139|In this post, we looked at confidence intervals.
+140|There is more to probability and statistics, but knowing this much is enough, so I will wrap up here.
+141|Later, I plan to post about reinforcement learning concepts, optimization concepts, paper reviews, and so on.
+142|Thank you for reading about the basic mathematical background for understanding AI papers.

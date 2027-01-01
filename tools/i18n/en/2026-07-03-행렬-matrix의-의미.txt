@@ -1,0 +1,44 @@
+T|What Matrices Mean
+1|In AI, matrices are meaningful because they hold data (vectors).
+2|This matters because the weight matrix W can be trained to fit the data using a loss function.
+4|An architecture usually combines linear transformations with nonlinear ones.
+5|With this in mind, this post looks at what matrices mean.
+7|Matrix
+9|A matrix is for solving a system of linear equations. (If you don't remember, see the first post.)
+10|That is, we look for the unknowns, multiplied by certain coefficients, that make the result equal a particular value.
+12|Extending this gives the following.
+18|We want to solve this one,
+24|and this one, too.
+25|With matrices, the two systems above can be organized as follows.
+31|What matters in matrix multiplication is that the sizes line up.
+32|To multiply an mxk matrix, you need a matrix with k rows, such as a kxn matrix.
+34|What matrices mean
+36|In this post, I explain things in terms of column vectors.
+37|(Mathematical explanations use column vectors (nx1), while PyTorch and JAX compute with row vectors (1xn) for efficiency.)
+39|1. Inner product
+41|A matrix can be seen as inner products between elements.
+42|That is, if we view the elements of the matrices as vectors, matrix multiplication takes the form of inner products.
+48|From the inner product perspective, a matrix can be interpreted as an ordered arrangement of the similarities between the data in the matrices.
+50|2. Sum of rank-1 matrices
+52|A matrix can be seen as the sum of matrices with rank 1 ({1}with a single column).
+53|To be precise, rank 1 means that the number of independent columns is 1. We will look at the definition and meaning of rank in a later post.
+59|From the perspective of a sum of rank-1 matrices, the product of A and B can be interpreted as a sum of nxn matrices.
+60|This interpretation means that the matrix product AB can be split into several layers.
+61|Adding orthogonality to this idea leads to SVD. (This will also be covered later, toward the end of the linear algebra series.)
+63|<c1>3. Column space</c1>
+65|The matrix-vector product {1} can be seen as a linear combination in the column space.
+66|We will go into more detail when we cover rank, but the column space is very important,
+67|because the number of columns is the upper bound on the dimension of the matrix.
+73|Unlike in 1 and 2, the result of this operation is a vector.
+74|When a matrix and a vector are multiplied like this, we say the vector has been <b>linearly transformed</b> by matrix A, which is a very important concept in AI.
+75|Data is represented as vectors, and this lets us see how each vector changes as it passes through a weight matrix.
+77|I said the column space is very important. From the linear transformation perspective, this is because the independence of the columns determines the size of the space (the column space) that the result of the transformation can reach.
+79|In short, when data x passes through the weight matrix W, the space in which the result can appear (or the range of information it can express) is determined by the column space of W.
+80|This interpretation describes the concept of span, which we will cover in a later post.
+81|For now, just look at the figure below and get a sense of what it means.
+85|4. Row space
+87|The vector-matrix product {1} can be seen as a linear combination in the row space.
+93|Wrapping up
+95|This post is easier to follow with some prior knowledge of linear algebra, so it may read as a little difficult.
+96|If you have any questions, please ask in the comments.
+98|In the next post, we look at linear combination, span, and rank for understanding the column space, along with several important matrices.

@@ -1,0 +1,389 @@
+{
+ "site": {
+  "ko": {
+   "label": "한국어"
+  },
+  "en": {
+   "label": "English",
+   "name": "Hyeonseong Chang",
+   "title": "Hyeonseong Chang's Blog",
+   "tagline": "Studying reinforcement learning and VLA.",
+   "description": "A blog where I study and write up reinforcement learning, VLA, linear algebra, and probability and statistics.",
+   "in_korean": "(Korean)",
+   "none": "not translated yet",
+   "note": "Translated from Korean by AI. [Read the original]",
+   "missing": "This post has not been translated into English yet, so you are reading the Korean original."
+  },
+  "zh": {
+   "label": "中文",
+   "name": "Hyeonseong Chang",
+   "title": "Hyeonseong Chang 的博客",
+   "tagline": "学习强化学习与 VLA。",
+   "description": "学习并整理强化学习、VLA、线性代数、概率与统计的博客。",
+   "in_korean": "(韩文)",
+   "none": "尚未翻译",
+   "note": "由 AI 从韩文翻译。[查看原文]",
+   "missing": "这篇文章尚未翻译成中文，当前显示的是韩文原文。"
+  },
+  "ja": {
+   "label": "日本語",
+   "name": "Hyeonseong Chang",
+   "title": "Hyeonseong Chang のブログ",
+   "tagline": "強化学習と VLA を勉強しています。",
+   "description": "強化学習、VLA、線形代数学、確率と統計を勉強してまとめるブログです。",
+   "in_korean": "（韓国語）",
+   "none": "未翻訳",
+   "note": "韓国語から AI が翻訳しました。[原文を読む]",
+   "missing": "この記事はまだ日本語に翻訳されていないため、韓国語の原文を表示しています。"
+  }
+ },
+ "names": {
+  "논문 리뷰": {
+   "en": "Paper Reviews",
+   "ja": "論文レビュー",
+   "zh": "论文评述"
+  },
+  "선형대수학": {
+   "en": "Linear Algebra",
+   "ja": "線形代数学",
+   "zh": "线性代数"
+  },
+  "신기한 것": {
+   "en": "Curiosities",
+   "ja": "不思議なこと",
+   "zh": "新奇的事物"
+  },
+  "실험": {
+   "en": "Experiments",
+   "ja": "実験",
+   "zh": "实验"
+  },
+  "확률과 통계": {
+   "en": "Probability and Statistics",
+   "ja": "確率と統計",
+   "zh": "概率与统计"
+  },
+  "최적화": {
+   "en": "Optimization",
+   "ja": "最適化",
+   "zh": "优化"
+  },
+  "선형대수": {
+   "en": "linear algebra",
+   "ja": "線形代数",
+   "zh": "线性代数"
+  },
+  "그람-슈미츠 직교화": {
+   "en": "Gram-Schmidt orthogonalization",
+   "ja": "グラム・シュミットの直交化",
+   "zh": "格拉姆-施密特正交化"
+  },
+  "직교벡터": {
+   "en": "orthogonal vectors",
+   "ja": "直交ベクトル",
+   "zh": "正交向量"
+  },
+  "직교행렬": {
+   "en": "orthogonal matrix",
+   "ja": "直交行列",
+   "zh": "正交矩阵"
+  },
+  "선형결합": {
+   "en": "linear combination",
+   "ja": "線形結合",
+   "zh": "线性组合"
+  },
+  "신뢰도": {
+   "en": "confidence level",
+   "ja": "信頼度",
+   "zh": "置信度"
+  },
+  "확률과통계": {
+   "en": "probability and statistics",
+   "ja": "確率と統計",
+   "zh": "概率与统计"
+  },
+  "신뢰구간": {
+   "en": "confidence interval",
+   "ja": "信頼区間",
+   "zh": "置信区间"
+  },
+  "인공지능": {
+   "en": "AI",
+   "ja": "人工知能",
+   "zh": "人工智能"
+  },
+  "이중하강현상": {
+   "en": "double descent phenomenon",
+   "ja": "二重降下現象",
+   "zh": "双重下降现象"
+  },
+  "파라미터": {
+   "en": "parameters",
+   "ja": "パラメータ",
+   "zh": "参数"
+  },
+  "강화학습": {
+   "en": "reinforcement learning",
+   "ja": "強化学習",
+   "zh": "强化学习"
+  },
+  "정규분포": {
+   "en": "normal distribution",
+   "ja": "正規分布",
+   "zh": "正态分布"
+  },
+  "기댓값": {
+   "en": "expected value",
+   "ja": "期待値",
+   "zh": "期望值"
+  },
+  "지수분포": {
+   "en": "exponential distribution",
+   "ja": "指数分布",
+   "zh": "指数分布"
+  },
+  "이항분포": {
+   "en": "binomial distribution",
+   "ja": "二項分布",
+   "zh": "二项分布"
+  },
+  "이산확률분포": {
+   "en": "discrete probability distribution",
+   "ja": "離散確率分布",
+   "zh": "离散概率分布"
+  },
+  "연속확률분포": {
+   "en": "continuous probability distribution",
+   "ja": "連続確率分布",
+   "zh": "连续概率分布"
+  },
+  "행렬식": {
+   "en": "determinant",
+   "ja": "行列式",
+   "zh": "行列式"
+  },
+  "역행렬": {
+   "en": "inverse matrix",
+   "ja": "逆行列",
+   "zh": "逆矩阵"
+  },
+  "최소자승법": {
+   "en": "least squares",
+   "ja": "最小二乗法",
+   "zh": "最小二乘法"
+  },
+  "로봇 제어": {
+   "en": "robot control",
+   "ja": "ロボット制御",
+   "zh": "机器人控制"
+  },
+  "강화학습 문제": {
+   "en": "RL problems",
+   "ja": "強化学習の問題",
+   "zh": "强化学习问题"
+  },
+  "왜 이럴까?": {
+   "en": "why does this happen?",
+   "ja": "なぜこうなるのか？",
+   "zh": "为什么会这样？"
+  },
+  "비전강화학습": {
+   "en": "visual RL",
+   "ja": "視覚強化学習",
+   "zh": "视觉强化学习"
+  },
+  "깃허브": {
+   "en": "GitHub",
+   "ja": "GitHub",
+   "zh": "GitHub"
+  },
+  "논문": {
+   "en": "papers",
+   "ja": "論文",
+   "zh": "论文"
+  },
+  "논문읽는법": {
+   "en": "how to read papers",
+   "ja": "論文の読み方",
+   "zh": "如何读论文"
+  },
+  "독립": {
+   "en": "independence",
+   "ja": "独立",
+   "zh": "独立"
+  },
+  "조건부확률": {
+   "en": "conditional probability",
+   "ja": "条件付き確率",
+   "zh": "条件概率"
+  },
+  "베이즈 정리": {
+   "en": "Bayes' theorem",
+   "ja": "ベイズの定理",
+   "zh": "贝叶斯定理"
+  },
+  "QR분해": {
+   "en": "QR decomposition",
+   "ja": "QR 分解",
+   "zh": "QR 分解"
+  },
+  "선형변환": {
+   "en": "linear transformation",
+   "ja": "線形変換",
+   "zh": "线性变换"
+  },
+  "특이값분해": {
+   "en": "singular value decomposition",
+   "ja": "特異値分解",
+   "zh": "奇异值分解"
+  },
+  "해의 개수": {
+   "en": "number of solutions",
+   "ja": "解の個数",
+   "zh": "解的个数"
+  },
+  "공분산": {
+   "en": "covariance",
+   "ja": "共分散",
+   "zh": "协方差"
+  },
+  "주성분분석": {
+   "en": "principal component analysis",
+   "ja": "主成分分析",
+   "zh": "主成分分析"
+  },
+  "가우스-조던 소거법": {
+   "en": "Gauss-Jordan elimination",
+   "ja": "ガウス・ジョルダンの消去法",
+   "zh": "高斯-若尔当消元法"
+  },
+  "선형연립방정식": {
+   "en": "system of linear equations",
+   "ja": "連立一次方程式",
+   "zh": "线性方程组"
+  },
+  "고유벡터": {
+   "en": "eigenvector",
+   "ja": "固有ベクトル",
+   "zh": "特征向量"
+  },
+  "고윳값": {
+   "en": "eigenvalue",
+   "ja": "固有値",
+   "zh": "特征值"
+  },
+  "고윳값 분해": {
+   "en": "eigenvalue decomposition",
+   "ja": "固有値分解",
+   "zh": "特征值分解"
+  },
+  "내적": {
+   "en": "inner product",
+   "ja": "内積",
+   "zh": "内积"
+  },
+  "내적의 의미": {
+   "en": "meaning of the inner product",
+   "ja": "内積の意味",
+   "zh": "内积的含义"
+  },
+  "벡터": {
+   "en": "vector",
+   "ja": "ベクトル",
+   "zh": "向量"
+  },
+  "행렬": {
+   "en": "matrix",
+   "ja": "行列",
+   "zh": "矩阵"
+  },
+  "전치": {
+   "en": "transpose",
+   "ja": "転置",
+   "zh": "转置"
+  },
+  "우도": {
+   "en": "likelihood",
+   "ja": "尤度",
+   "zh": "似然"
+  },
+  "정책": {
+   "en": "policy",
+   "ja": "方策",
+   "zh": "策略"
+  },
+  "강화학습 리셋": {
+   "en": "RL reset",
+   "ja": "強化学習リセット",
+   "zh": "强化学习重置"
+  },
+  "증강": {
+   "en": "augmentation",
+   "ja": "拡張",
+   "zh": "增强"
+  },
+  "이미지 기반 강화학습": {
+   "en": "image-based RL",
+   "ja": "画像ベース強化学習",
+   "zh": "基于图像的强化学习"
+  },
+  "결합확률분포": {
+   "en": "joint probability distribution",
+   "ja": "同時確率分布",
+   "zh": "联合概率分布"
+  },
+  "중심극한정리": {
+   "en": "central limit theorem",
+   "ja": "中心極限定理",
+   "zh": "中心极限定理"
+  },
+  "다변수정규분포": {
+   "en": "multivariate normal distribution",
+   "ja": "多変量正規分布",
+   "zh": "多元正态分布"
+  },
+  "확률변수": {
+   "en": "random variable",
+   "ja": "確率変数",
+   "zh": "随机变量"
+  },
+  "확률분포": {
+   "en": "probability distribution",
+   "ja": "確率分布",
+   "zh": "概率分布"
+  },
+  "점추정": {
+   "en": "point estimation",
+   "ja": "点推定",
+   "zh": "点估计"
+  },
+  "가능도": {
+   "en": "likelihood function",
+   "ja": "尤度関数",
+   "zh": "似然函数"
+  },
+  "최대가능도추정": {
+   "en": "maximum likelihood estimation",
+   "ja": "最尤推定",
+   "zh": "最大似然估计"
+  },
+  "모멘트 추정량": {
+   "en": "method of moments",
+   "ja": "モーメント法",
+   "zh": "矩估计"
+  }
+ },
+ "in_formulas": {
+  "특정 사건 x가 일어난 경우의 수": {
+   "en": "\\text{number of outcomes where event } x \\text{ happens}",
+   "ja": "特定の事象 x が起こる場合の数",
+   "zh": "特定事件 x 发生的情况数"
+  },
+  "가능한 모든 경우의 수": {
+   "en": "\\text{number of all possible outcomes}",
+   "ja": "起こりうるすべての場合の数",
+   "zh": "所有可能的情况数"
+  }
+ }
+}

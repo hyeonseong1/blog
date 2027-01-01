@@ -1,0 +1,26 @@
+T|Singular Value Decomposition (SVD)
+1|Eigenvalue decomposition, which is used in PCA, could only be performed on a matrix that is square and symmetric.
+3|To address this drawback, this post covers singular value decomposition (SVD), a method that works similarly to eigenvalue decomposition even for matrices that are not square and not symmetric.
+7|SVD is a method that decomposes an m x n matrix into a product of orthogonal matrices and a diagonal matrix.
+13|{1} is an m x m orthogonal matrix (orthogonal & magnitude=1) whose elements are the eigenvectors of {2}.
+14|{1} is an m x n matrix that holds the singular values of {2} on its diagonal.
+15|{1} is an n x n orthogonal matrix (orthogonal & magnitude=1) whose elements are the eigenvectors of {2}.
+17|A singular value is the square root of an eigenvalue of {1} or {2}.
+18|In order of size, they show how important each part of the data is.
+20|SVD imitates eigenvalue decomposition, so it is set up to allow an m x n matrix to be decomposed in the same form as {1}.
+21|The way it does this is to find the eigenvalues and eigenvectors and fill the remaining cells with 0.
+23|Let's use formulas to see how SVD follows eigenvalue decomposition.
+25|SVD starts from the fact that the product of {1} and {2} is a symmetric, square matrix.
+26|For {1},
+32|it decomposes into the form {1}, just like eigenvalue decomposition.
+40|This one also decomposes into the form {1}, just like eigenvalue decomposition.
+42|The difference between eigenvalue decomposition and SVD is eigenvalues versus singular values.
+44|One more thing
+46|Since SVD generalizes eigenvalue decomposition, it can also be written in the form used for finding eigenvalues and eigenvectors.
+52|Here, since {1} ({2} orthogonal matrix),
+58|However, because these are matrices, the form is {2}, not {1}.
+60|From the linear transformation perspective,
+66|this can be interpreted to mean that even after x is linearly transformed, its direction does not change and only its magnitude does.
+68|Wrapping up
+70|So far, we have looked at methods and basic concepts often used in linear algebra.
+72|I hope you study hard, make them your own, and put linear algebra to good use in AI.

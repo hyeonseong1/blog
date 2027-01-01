@@ -1,0 +1,37 @@
+T|Conditional Probability, Bayes' Theorem, and Independence
+1|In this post, we look at conditional probability and independence.
+3|Conditional probability is the probability that event A happens given that some event B has happened, a relationship in which they influence each other causally.
+4|A typical use of conditional probability is Bayes' theorem.
+6|Independence, in contrast, is when some event B happening has no effect on the probability that event A happens.
+8|Conditional probability
+14|Conditional probability is the probability that A happens given that some event B has happened.
+18|<b>Caution</b>
+24|The meaning of a conditional probability changes when the order is changed.
+26|Conditional probability can also be drawn as a tree.
+30|By dividing into the cases where {1}, {2}, and {3} happened, we can express conditional probability as a tree.
+31|At the leaf nodes we can find the intersections, so conditional probability is easy to see at a glance. (ex. {1}
+33|Bayes' theorem
+35|Before explaining Bayes' theorem, note that the following holds.
+43|<b>Bayes' theorem</b>
+49|Put simply, Bayes' theorem is a way to compute mathematically "how an existing belief or probability ({2}) is updated when new information or evidence ({1}) is given".
+51|{1} is the prior probability, the probability known before the event happened.
+52|{1} is the updated probability of A after a new event B happened.
+53|So <b>{1} is called the prior probability</b> <b>and {2} the posterior probability</b>.
+55|Let's solve the next example to understand this.
+57|Example)
+58|The incidence of disease A is known to be 0.1%.
+59|Suppose the probability of being diagnosed with the disease when you really have it is 99%, and the probability of being diagnosed as not having it when you really do not is 98%.
+60|If a person is diagnosed with the disease, what is the probability that this person really has it?
+62|Solution)
+63|Let A be the event that the person really has the disease, and B the event that the person is diagnosed with it.
+64|Then {1}, {2}, and {3}.
+66|By Bayes' theorem,
+72|since {1} and {2},
+78|So when a person is diagnosed with the disease, the probability that they really have it is 4.7%.
+80|Independence
+82|Independence means that events A and B have no causal connection and so do not affect each other's probability.
+83|When the following equation is satisfied, events A and B are said to be independent of each other.
+89|That is, events are independent if the probability that they happen at the same time is the product of their individual probabilities.
+91|Wrapping up
+93|In this post, we looked at conditional probability, then at Bayes' theorem, which uses it, and then at independence.
+95|In the next post, we look at discrete and continuous probability distributions.

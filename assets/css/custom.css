@@ -64,3 +64,53 @@ html:is(:lang(ja), :lang(zh)) #sidebar .profile-wrapper .site-subtitle { word-br
 #sidebar .profile-wrapper .affiliation { list-style: none; margin: .7rem 0 0; padding: 0; font-size: .85rem; line-height: 1.45; color: var(--site-subtitle-color, #717171); }
 #sidebar .profile-wrapper .affiliation li + li { margin-top: .25rem; }
 #sidebar .profile-wrapper .affiliation li:first-child { font-weight: 700; }
+
+/* 첫 화면 카드: 넓은 화면 3열, 중간 2열, 휴대폰 1열. 자리를 넓게 쓰려고 오른쪽 칸은 접습니다 */
+#main-wrapper .row:has(#post-grid) > main, #main-wrapper .row:has(#post-grid) + .row > #tail-wrapper { width: 100%; flex: 0 0 100%; }
+#main-wrapper .row:has(#post-grid) > #panel-wrapper { display: none; }
+#post-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+@media (min-width: 600px) { #post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { #post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.post-card {
+  --kind: #5a4be0;
+  display: flex; overflow: hidden; border-radius: 1rem; background: var(--card-bg, #fff);
+  box-shadow: 0 1px 2px rgba(20, 20, 40, .08), 0 6px 20px rgba(20, 20, 40, .07); transition: transform .2s, box-shadow .2s;
+}
+.post-card[data-kind="algebra"] { --kind: #0f8a80; }
+.post-card[data-kind="prob"] { --kind: #d24a2c; }
+.post-card[data-kind="odd"] { --kind: #6f8f00; }
+.post-card > a { display: flex; flex-direction: column; width: 100%; color: inherit; text-decoration: none !important; border-radius: inherit; }
+.post-card > a:focus-visible { outline: 3px solid var(--kind); outline-offset: -3px; }
+.post-card .cover { position: relative; overflow: hidden; container-type: inline-size; aspect-ratio: 640 / 440; background: #24242f; }
+.post-card .cover .preview-img, .post-card .cover img { border-radius: 0 !important; }
+.post-card .cover .preview-img { height: 100%; }
+.post-card .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.post-card .cover.is-photo, .post-card .cover.is-photo .preview-img { background: #fff !important; }
+.post-card .cover.is-photo img { object-fit: contain; padding: .75rem; }
+.post-card .cover.is-photo .hook { inset: auto 0 0; padding: 2.5rem 1.1rem .8rem; max-width: none !important; background: linear-gradient(transparent, rgba(15, 15, 25, .88) 55%); }
+.post-card .hook {
+  position: absolute; inset: 0 0 auto; margin: 0; padding: 5.4cqi 5.8cqi 0; color: #fff; font-size: 7.1cqi; font-weight: 800; line-height: 1.3; letter-spacing: -.01em;
+  word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
+}
+.post-card-body { display: flex; flex-direction: column; flex: 1; gap: .55rem; padding: .95rem 1.15rem 1.05rem; }
+.post-card .post-card-title { margin: 0; color: var(--heading-color, #222); font-family: inherit; font-size: 1.12rem; font-weight: 700; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
+.post-card-meta { display: flex; flex-wrap: wrap; gap: .1rem .6rem; margin: auto 0 0; font-size: .82rem; color: var(--text-muted-color, #757575); }
+.post-card-meta .kind { color: var(--kind); font-weight: 700; }
+@media (hover: hover) {
+  .post-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(20, 20, 40, .1), 0 14px 32px rgba(20, 20, 40, .16); }
+  .post-card:hover .cover img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .post-card, .post-card .cover img { transition: none; } .post-card:hover, .post-card:hover .cover img { transform: none; } }
+html[data-mode="dark"] .post-card { background: #242428; box-shadow: none; --kind: #a9a0ff; }
+html[data-mode="dark"] .post-card[data-kind="algebra"] { --kind: #63d3c4; }
+html[data-mode="dark"] .post-card[data-kind="prob"] { --kind: #ff9478; }
+html[data-mode="dark"] .post-card[data-kind="odd"] { --kind: #c6f432; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode]) .post-card { background: #242428; box-shadow: none; --kind: #a9a0ff; }
+  html:not([data-mode]) .post-card[data-kind="algebra"] { --kind: #63d3c4; }
+  html:not([data-mode]) .post-card[data-kind="prob"] { --kind: #ff9478; }
+  html:not([data-mode]) .post-card[data-kind="odd"] { --kind: #c6f432; }
+}
+html:lang(ja) :is(.hook, .post-card-title), html:lang(zh) :is(.hook, .post-card-title) { word-break: normal; }
+html:lang(ja) .hook { word-break: auto-phrase; }
+html:lang(en) .hook { font-size: 6.7cqi; }

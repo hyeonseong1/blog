@@ -125,6 +125,11 @@ def status():
         now, _, miss = state(name, md)
         bad = {l: len(m) for l, m in miss.items() if m}
         if bad: n += 1; print(name, "|", ", ".join(f"{l} {c}/{len(now)}줄" for l, c in bad.items()))
+    covers = json.loads((ROOT / "_data" / "covers.json").read_text("utf-8"))
+    for name, md in posts():
+        slug = re.search(r'^slug: "?(.*?)"?$', md, re.M); slug = slug[1] if slug else name[11:]
+        lack = [l for l in ("ko", *LANGS) if not covers.get(slug, {}).get(l, {}).get("hook")]
+        if lack: print(name, "| 첫 화면 표지 문구 없음:", ", ".join(lack))
     print(f"번역할 글 {n}개")
 
 

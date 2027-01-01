@@ -1,0 +1,207 @@
+{
+"_": "첫 화면 카드의 표지입니다. 글의 slug마다 그림(assets/img/covers/<image>.svg 또는 /assets/... 경로)과 언어별 문구(hook), 그림 설명(alt)을 적습니다.",
+"AI는-인간이-이해할-수-있는-범주를-넘어서고-있다": {
+  "image": "weights",
+  "ko": {"hook": "AI가 AI의 머릿속 숫자를 직접 고쳤다", "alt": "빼곡한 숫자 칸 가운데 몇 개만 연필로 고쳐 쓴 그림"},
+  "en": {"hook": "An AI rewrote the numbers inside another AI", "alt": "A grid of numbers where a pencil has changed only a few"},
+  "ja": {"hook": "AIが別のAIの\n「中の数値」を直した", "alt": "並んだ数値のうち数個だけを鉛筆で直した絵"},
+  "zh": {"hook": "AI 直接改写了\n另一个 AI 里的数字", "alt": "一格格数字中只有几个被铅笔改写"}
+},
+"LNL-쉬운-건-잘-배우고-어려운-건-암기한다": {
+  "image": "apple",
+  "ko": {"hook": "AI를 망치는 건\n'쉬운 오답'이다?", "alt": "바나나 이름표가 잘못 달린 사과"},
+  "en": {"hook": "Can an easy wrong answer ruin an AI?", "alt": "An apple wrongly tagged as a banana"},
+  "ja": {"hook": "AIをだめにするのは「簡単な誤答」？", "alt": "バナナの札が間違って付いたりんご"},
+  "zh": {"hook": "毁掉 AI 的，\n是“简单的错误答案”？", "alt": "被错误贴上香蕉标签的苹果"}
+},
+"KL-Divergence-forwardreverse": {
+  "image": "two-bells",
+  "ko": {"hook": "순서만 바꿨는데\n답이 달라진다", "alt": "봉우리 두 개를 넓게 덮은 곡선과 하나만 덮은 곡선"},
+  "en": {"hook": "Swap the order and the answer changes", "alt": "One curve spread over two peaks and another fitted to a single peak"},
+  "ja": {"hook": "順番を変えただけで答えが変わる", "alt": "二つの山を広く覆う曲線と、一つだけに合う曲線"},
+  "zh": {"hook": "只是换个顺序，答案就变了", "alt": "一条曲线覆盖两个峰，另一条只贴合一个峰"}
+},
+"이미지-기반-강화학습-DrQ-v2": {
+  "image": "blocks",
+  "ko": {"hook": "비결은 새 발명이 아니라 조합이었다", "alt": "블록을 맞춰 만든 로봇이 걷는 그림"},
+  "en": {"hook": "Not a new idea,\njust a better mix", "alt": "A walking robot put together from blocks"},
+  "ja": {"hook": "秘訣は新発明ではなく組み合わせだった", "alt": "ブロックを組み合わせたロボットが歩く絵"},
+  "zh": {"hook": "秘诀不是新发明，而是组合", "alt": "用积木拼成的机器人在走路"}
+},
+"이미지-기반-강화학습-DrQ-Q함수에-맞춰-데이터-증강하기": {
+  "image": "shift",
+  "ko": {"hook": "그림을 살짝 흔들었더니 AI가 더 잘 배웠다", "alt": "막대를 세운 수레 화면이 좌우로 흔들리는 그림"},
+  "en": {"hook": "They nudged the image, and the AI learned better", "alt": "A cart-and-pole screen shifted left and right"},
+  "ja": {"hook": "画像を少しずらしたらAIがよく学んだ", "alt": "棒を立てた台車の画面が左右にずれる絵"},
+  "zh": {"hook": "把图像轻轻一晃，AI 反而学得更好", "alt": "小车立杆的画面左右晃动"}
+},
+"강화학습-강화학습-에이전트-레이어-1000개-쌓기": {
+  "image": "tower",
+  "width": 68,
+  "ko": {"hook": "보통은 3층,\n여기는 1000층", "alt": "낮은 3층 옆에 화면 밖까지 쌓인 높은 탑"},
+  "en": {"hook": "Usually 3 layers.\nHere, 1000", "alt": "A tower rising off the picture next to a stack of three"},
+  "ja": {"hook": "普通は3層、\nこちらは1000層", "alt": "3段の隣で画面の外まで伸びる高い塔"},
+  "zh": {"hook": "别人 3 层，\n它有 1000 层", "alt": "三层小堆旁边，一座高出画面的塔"}
+},
+"강화학습-행동-모방의-불가사의한-것들": {
+  "image": "robot",
+  "ko": {"hook": "로봇에게는 과적합이 나쁘지 않다고?", "alt": "로봇 팔이 블록을 쌓는 그림"},
+  "en": {"hook": "Overfitting isn't bad for robots?", "alt": "A robot arm stacking blocks"},
+  "ja": {"hook": "ロボットには過学習が悪くない？", "alt": "ロボットアームがブロックを積む絵"},
+  "zh": {"hook": "对机器人来说，过拟合并不坏？", "alt": "机械臂在堆积木"}
+},
+"Double-Descent-이중-하강-현상": {
+  "image": "slide",
+  "ko": {"hook": "과적합이 걱정이면 모델을 더 키워라?", "alt": "한 번 올랐다가 다시 내려가는 곡선을 미끄러지는 공"},
+  "en": {"hook": "Overfitting? Just make the model bigger?", "alt": "A ball sliding down a curve that rises once and falls again"},
+  "ja": {"hook": "過学習？ならモデルをもっと大きく？", "alt": "一度上がって再び下がる曲線を滑る球"},
+  "zh": {"hook": "过拟合？那就把模型做得更大？", "alt": "小球沿着先升后降的曲线滑下"}
+},
+"신뢰도-신뢰구간": {
+  "image": "target",
+  "ko": {"hook": "한곳에 모였는데\n전부 빗나갔다면?", "alt": "과녁 옆 한곳에 몰려 꽂힌 화살들"},
+  "en": {"hook": "All in one spot, and all off target?", "alt": "Arrows clustered together just beside the target"},
+  "ja": {"hook": "一か所に集まったのに全部外れていたら？", "alt": "的の横の一か所に集まった矢"},
+  "zh": {"hook": "全都集中在一处，却全都脱靶？", "alt": "箭都集中扎在靶子旁边"}
+},
+"점추정-point-estimation": {
+  "image": "four-pins",
+  "ko": {"hook": "숫자는 그대로 20개,\n답은 네 개", "alt": "점 20개 위에 서로 다른 곳을 가리키는 핀 네 개"},
+  "en": {"hook": "Same 20 numbers, four different answers", "alt": "Four pins marking different places above twenty dots"},
+  "ja": {"hook": "同じ20個の数字、答えは四つ", "alt": "20個の点の上で別々の場所を指す四本のピン"},
+  "zh": {"hook": "同样 20 个数，答案却有四个", "alt": "二十个点上方，四枚图钉指向不同位置"}
+},
+"강화학습-정책-우도-기반-query-샘플링-및-critic-exploited-reset": {
+  "image": "choose",
+  "ko": {"hook": "점수표 없이\n'이게 더 좋아'만 듣고 배운다", "alt": "두 움직임 가운데 하나를 손으로 고르는 그림"},
+  "en": {"hook": "It learns just from\n\"I like this one\"", "alt": "A hand picking one of two movements"},
+  "ja": {"hook": "点数なし、\n「好み」だけで学ぶ", "alt": "二つの動きから一つを手で選ぶ絵"},
+  "zh": {"hook": "没有分数，\n只靠“我更喜欢这个”来学", "alt": "一只手在两段动作中选出一个"}
+},
+"QR-분해": {
+  "image": "qr",
+  "ko": {"hook": "행렬을 직각과\n삼각형으로 쪼갠다", "alt": "행렬이 세로줄 행렬과 삼각형 행렬로 나뉜 그림"},
+  "en": {"hook": "Split a matrix into right angles and a triangle", "alt": "A matrix split into a column matrix and a triangular one"},
+  "ja": {"hook": "行列を直角と三角形に分ける", "alt": "行列が列の行列と三角行列に分かれた絵"},
+  "zh": {"hook": "把矩阵拆成直角和三角形", "alt": "矩阵被拆成列矩阵和三角矩阵"}
+},
+"그람-슈미츠-직교화-Gram-Schmidt-Orthogonalization-QR-분해": {
+  "image": "right-angle",
+  "ko": {"hook": "기울어진 벡터를 직각으로 세우는 법", "alt": "기울어진 화살표를 바닥과 직각이 되게 세우는 그림"},
+  "en": {"hook": "How to stand a leaning vector upright", "alt": "A slanted arrow being turned square to the floor"},
+  "ja": {"hook": "傾いたベクトルを直角に立てる方法", "alt": "傾いた矢印を床と直角に立てる絵"},
+  "zh": {"hook": "怎样把倾斜的向量立成直角", "alt": "把倾斜的箭头竖成与地面垂直"}
+},
+"논문을-어떻게-읽는가": {
+  "image": "reading",
+  "ko": {"hook": "논문은 첫 줄부터 읽는 게 아니다", "alt": "읽는 순서가 번호로 적힌 논문 한 장"},
+  "en": {"hook": "Don't read a paper from the first line", "alt": "A page of a paper with its reading order numbered"},
+  "ja": {"hook": "論文は一行目から読むものではない", "alt": "読む順番が番号で書かれた論文の一ページ"},
+  "zh": {"hook": "论文不该从第一行读起", "alt": "标着阅读顺序的一页论文"}
+},
+"결합확률분포-Joint-probability-distribution": {
+  "image": "mountain",
+  "ko": {"hook": "확률 두 개를 겹치면 산이 솟는다", "alt": "그물 모양 바닥에서 솟은 확률의 산"},
+  "en": {"hook": "Combine two probabilities and a mountain rises", "alt": "A mountain of probability rising from a mesh"},
+  "ja": {"hook": "確率を二つ重ねると山が現れる", "alt": "網目の床から盛り上がる確率の山"},
+  "zh": {"hook": "两个概率叠在一起，就会隆起一座山", "alt": "从网格上隆起的概率之山"}
+},
+"정규분포-중심극한정리-Central-Limit-Theorem-CLT": {
+  "image": "galton",
+  "ko": {"hook": "세상은 왜 자꾸 종 모양이 될까?", "alt": "못 사이로 떨어진 공이 종 모양으로 쌓인 그림"},
+  "en": {"hook": "Why does the world keep turning into a bell?", "alt": "Balls dropped through pegs piling up in a bell shape"},
+  "ja": {"hook": "世界はなぜ何度も釣鐘形になるのか？", "alt": "釘の間を落ちた球が釣鐘形に積もる絵"},
+  "zh": {"hook": "世界为什么总会变成钟形？", "alt": "小球穿过钉阵，堆成钟形"}
+},
+"이산확률분포-연속확률분포": {
+  "image": "stairs",
+  "ko": {"hook": "확률은 계단일까, 미끄럼틀일까?", "alt": "왼쪽은 계단, 오른쪽은 미끄럼틀인 놀이 기구"},
+  "en": {"hook": "Is probability a staircase or a slide?", "alt": "A playground piece with stairs on the left and a slide on the right"},
+  "ja": {"hook": "確率は階段か、すべり台か？", "alt": "左が階段、右がすべり台の遊具"},
+  "zh": {"hook": "概率是楼梯，还是滑梯？", "alt": "左边楼梯、右边滑梯的游乐设施"}
+},
+"조건부-확률과-독립": {
+  "image": "people",
+  "ko": {"hook": "검사는 양성,\n진짜 환자일 확률은 4.7%", "alt": "21명 가운데 한 명만 노랗게 표시된 그림"},
+  "en": {"hook": "Tested positive.\nChance you're really sick: 4.7%", "alt": "Twenty-one people with only one highlighted"},
+  "ja": {"hook": "検査は陽性、\n本当に病気の確率は4.7%", "alt": "21人のうち一人だけ黄色の絵"},
+  "zh": {"hook": "检测呈阳性，\n真正患病的概率只有 4.7%", "alt": "二十一个人中只有一人被标出"}
+},
+"확률-Probability": {
+  "image": "dice",
+  "ko": {"hook": "GPT의 대답도 결국 확률이다", "alt": "주사위 두 개와 말풍선"},
+  "en": {"hook": "Even GPT's answers come down to probability", "alt": "Two dice and a speech bubble"},
+  "ja": {"hook": "GPTの答えも結局は確率だ", "alt": "二つのサイコロと吹き出し"},
+  "zh": {"hook": "GPT 的回答，说到底也是概率", "alt": "两颗骰子和一个对话气泡"}
+},
+"특이값-분해-SVD": {
+  "image": "svd",
+  "ko": {"hook": "네모반듯하지 않아도 쪼개진다", "alt": "넓은 행렬이 행렬 세 개로 나뉜 그림"},
+  "en": {"hook": "It doesn't have to be square to come apart", "alt": "A wide matrix split into three matrices"},
+  "ja": {"hook": "正方形でなくても分解できる", "alt": "横長の行列が三つの行列に分かれた絵"},
+  "zh": {"hook": "不是方阵，也能拆开", "alt": "一个宽矩阵被拆成三个矩阵"}
+},
+"주성분-분석-PCA": {
+  "image": "one-line",
+  "ko": {"hook": "흩어진 데이터를 화살표 하나로 요약한다", "alt": "흩어진 점들을 길게 가로지르는 화살표"},
+  "en": {"hook": "Sum up scattered data with a single arrow", "alt": "A long arrow running through scattered dots"},
+  "ja": {"hook": "散らばったデータを矢印一本で要約する", "alt": "散らばった点を長く貫く矢印"},
+  "zh": {"hook": "用一支箭头概括散乱的数据", "alt": "一支长箭头穿过散落的点"}
+},
+"고윳값-고유벡터-그리고-고윳값-분해": {
+  "image": "eigen",
+  "ko": {"hook": "공간이 뒤틀려도 방향을 지키는 화살표", "alt": "기울어진 격자 위에서 같은 선을 지키는 노란 화살표"},
+  "en": {"hook": "Space warps.\nThis arrow keeps its direction", "alt": "A yellow arrow staying on its line over a slanted grid"},
+  "ja": {"hook": "空間がゆがんでも向きを守る矢印", "alt": "傾いた格子の上で同じ線を保つ黄色い矢印"},
+  "zh": {"hook": "空间扭曲了，这支箭头方向不变", "alt": "倾斜网格上，黄色箭头仍在原来的直线上"}
+},
+"역행렬-행렬식-대각합-그리고-최소자승법": {
+  "image": "flatten",
+  "ko": {"hook": "이 숫자가 0이면 되돌릴 수 없다", "alt": "평행사변형이 한 줄로 납작해진 그림"},
+  "en": {"hook": "If this number is 0, there's no going back", "alt": "A parallelogram flattened into a line"},
+  "ja": {"hook": "この数が0なら、もう元に戻せない", "alt": "平行四辺形が一本の線につぶれた絵"},
+  "zh": {"hook": "这个数一旦是 0，就再也回不去了", "alt": "平行四边形被压成一条线"}
+},
+"가우스-조던-소거법-Gauss-Jordan-Elimination": {
+  "image": "erase",
+  "ko": {"hook": "1과 0만 남을 때까지 지운다", "alt": "대각선에 1만 남은 행렬과 지우개"},
+  "en": {"hook": "Keep erasing until only 1s and 0s are left", "alt": "A matrix with 1s on the diagonal, and an eraser"},
+  "ja": {"hook": "1と0だけが残るまで消していく", "alt": "対角線に1だけが残った行列と消しゴム"},
+  "zh": {"hook": "一直消到只剩 1 和 0", "alt": "对角线上只剩 1 的矩阵和一块橡皮"}
+},
+"방정식의-해의-개수-구하기": {
+  "image": "solutions",
+  "ko": {"hook": "정답은 0개, 1개, 아니면 무한 개", "alt": "만나지 않는 두 선, 한 번 만나는 두 선, 겹친 두 선"},
+  "en": {"hook": "The answer count: zero, one, or infinite", "alt": "Two lines that never meet, meet once, and overlap"},
+  "ja": {"hook": "答えは0個、1個、それとも無限個", "alt": "交わらない二本、一度交わる二本、重なる二本の線"},
+  "zh": {"hook": "答案有 0 个、1 个，或者无穷多个", "alt": "两条线：不相交、相交一次、完全重合"}
+},
+"행렬-matrix의-의미": {
+  "image": "four-views",
+  "ko": {"hook": "같은 행렬 곱, 보는 눈은 네 가지", "alt": "같은 행렬을 네 가지 색칠로 나눠 본 그림"},
+  "en": {"hook": "One matrix product, four ways to see it", "alt": "The same matrix colored in four different ways"},
+  "ja": {"hook": "同じ行列の積、見方は四つ", "alt": "同じ行列を四通りに塗り分けた絵"},
+  "zh": {"hook": "同一个矩阵乘法，四种看法", "alt": "同一个矩阵的四种涂色方式"}
+},
+"Column-space-linear-combination-span-그리고-rank": {
+  "image": "axes",
+  "ko": {"hook": "화살표 세 개로 공간 전체를 채운다", "alt": "세 방향 화살표와 그 사이를 채운 격자"},
+  "en": {"hook": "Three arrows are enough to fill all of space", "alt": "Three arrows with a grid filling the space between"},
+  "ja": {"hook": "矢印三本で空間全体を満たす", "alt": "三方向の矢印とその間を満たす格子"},
+  "zh": {"hook": "三支箭头就能填满整个空间", "alt": "三个方向的箭头和其间的网格"}
+},
+"내적의-의미": {
+  "image": "angle",
+  "ko": {"hook": "트랜스포머도 결국 '닮은 정도'를 잰다", "alt": "각도가 좁은 두 화살표와 색이 진한 표"},
+  "en": {"hook": "Transformers, too, just measure similarity", "alt": "Two arrows at a narrow angle and a shaded table"},
+  "ja": {"hook": "Transformerも結局「似ている度合い」を測る", "alt": "角度の狭い二本の矢印と濃淡の表"},
+  "zh": {"hook": "Transformer 说到底也在衡量“相似度”", "alt": "夹角很小的两支箭头和一张深浅不一的表"}
+},
+"행렬-벡터-그리고-내적": {
+  "image": "equations",
+  "ko": {"hook": "방정식이 수십 개라면 어떻게 풀까?", "alt": "흩어진 식들이 행렬 안에 가지런히 정리되는 그림"},
+  "en": {"hook": "What if you had dozens of equations to solve?", "alt": "Scattered equations lining up neatly inside a matrix"},
+  "ja": {"hook": "方程式が何十個もあったらどう解く？", "alt": "散らばった式が行列の中に整列する絵"},
+  "zh": {"hook": "如果有几十个方程，该怎么解？", "alt": "散乱的式子整齐地排进矩阵"}
+}
+}

@@ -123,7 +123,7 @@
 "조건부-확률과-독립": {
   "image": "people",
   "ko": {"hook": "검사는 양성,\n진짜 환자일 확률은 4.7%", "alt": "21명 가운데 한 명만 노랗게 표시된 그림"},
-  "en": {"hook": "Tested positive.\nChance you're really sick: 4.7%", "alt": "Twenty-one people with only one highlighted"},
+  "en": {"hook": "Tested positive.\nOdds you're sick: 4.7%", "alt": "Twenty-one people with only one highlighted"},
   "ja": {"hook": "検査は陽性、\n本当に病気の確率は4.7%", "alt": "21人のうち一人だけ黄色の絵"},
   "zh": {"hook": "检测呈阳性，\n真正患病的概率只有 4.7%", "alt": "二十一个人中只有一人被标出"}
 },
@@ -174,7 +174,7 @@
   "ko": {"hook": "정답은 0개, 1개, 아니면 무한 개", "alt": "만나지 않는 두 선, 한 번 만나는 두 선, 겹친 두 선"},
   "en": {"hook": "The answer count: zero, one, or infinite", "alt": "Two lines that never meet, meet once, and overlap"},
   "ja": {"hook": "答えは0個、1個、それとも無限個", "alt": "交わらない二本、一度交わる二本、重なる二本の線"},
-  "zh": {"hook": "答案有 0 个、1 个，或者无穷多个", "alt": "两条线：不相交、相交一次、完全重合"}
+  "zh": {"hook": "答案有 0 个、1 个，\n或者无穷多个", "alt": "两条线：不相交、相交一次、完全重合"}
 },
 "행렬-matrix의-의미": {
   "image": "four-views",
@@ -202,6 +202,6 @@
   "ko": {"hook": "방정식이 수십 개라면 어떻게 풀까?", "alt": "흩어진 식들이 행렬 안에 가지런히 정리되는 그림"},
   "en": {"hook": "What if you had dozens of equations to solve?", "alt": "Scattered equations lining up neatly inside a matrix"},
   "ja": {"hook": "方程式が何十個もあったらどう解く？", "alt": "散らばった式が行列の中に整列する絵"},
-  "zh": {"hook": "如果有几十个方程，该怎么解？", "alt": "散乱的式子整齐地排进矩阵"}
+  "zh": {"hook": "如果有几十个方程，\n该怎么解？", "alt": "散乱的式子整齐地排进矩阵"}
 }
 }

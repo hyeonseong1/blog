@@ -46,3 +46,14 @@ html[data-mode="dark"] .content .hl { background: #6a5a12; color: #fff; }
 html:lang(ja) :is(.content, .site-title, h1, .card-title), html:lang(zh) :is(.content, .site-title, h1, .card-title) { word-break: normal; }
 html:lang(ja) :is(body, h1, h2, h3, h4, h5, .card-title, .site-title, .site-subtitle) { font-family: 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic', Meiryo, sans-serif !important; }
 html:lang(zh) :is(body, h1, h2, h3, h4, h5, .card-title, .site-title, .site-subtitle) { font-family: 'PingFang SC', 'Noto Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif !important; }
+
+/* 왼쪽 카테고리: 누르면 그 자리에서 펼쳐집니다 */
+#sidebar ul li.nav-item a.nav-link i.category-arrow { margin-right: 0; margin-left: auto; font-size: .8rem; transition: transform .2s; }
+#sidebar ul li.nav-item #category-toggle[aria-expanded="true"] i.category-arrow { transform: rotate(180deg); }
+#sidebar #category-list { list-style: disc; margin: .15rem 0 .5rem; padding: 0 .75rem 0 3.6rem; }
+#sidebar #category-list[hidden] { display: none; }
+#sidebar #category-list li { margin: 0; padding: .2rem 0; line-height: 1.45; font-size: .93rem; color: var(--sidebar-muted-color, #757575); word-break: keep-all; }
+#sidebar #category-list a { color: var(--sidebar-muted-color, #757575); text-decoration: none; }
+#sidebar #category-list a:hover, #sidebar #category-list a[aria-current] { color: var(--sidebar-active-color, #1d1d1d); }
+#sidebar #category-list a[aria-current] { font-weight: 700; }
+#sidebar #category-list .category-count { margin-left: .3rem; font-size: .8rem; opacity: .8; }

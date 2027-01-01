@@ -2,7 +2,18 @@
 
 Jekyll과 Chirpy 테마로 만든 블로그입니다. 주소는 https://hyeonseong1.github.io/blog/ 입니다. `main` 브랜치에 올리면 GitHub Actions가 자동으로 배포합니다.
 
-## 새 글 쓰기
+## 글쓰기 페이지
+
+https://hyeonseong1.github.io/blog/write/ 에서 글을 쓰고, 고치고, 지울 수 있습니다. 메뉴와 검색에는 나오지 않습니다.
+
+- 누구나 주소를 열 수는 있지만 로그인 화면만 보입니다. 실제로 막는 것은 GitHub입니다. 이 저장소에 쓸 수 있는 주인의 키가 있어야 글이 올라갑니다.
+- 키: GitHub의 fine-grained personal access token. `blog` 저장소만, `Contents: Read and write`만, 만료일을 두고 만듭니다. 만드는 링크는 로그인 화면의 "키 만드는 방법"에 있습니다. 키를 이 저장소나 대화에 적지 마세요.
+- 키는 그 기기의 브라우저에 비밀번호로 잠가 저장합니다. 비밀번호는 어디에도 저장하지 않습니다. 잊으면 새 키로 다시 연결하면 됩니다.
+- 쓰던 글은 그 브라우저에만 저장됩니다. 저장소가 공개라서 여기에는 올리지 않습니다. 다른 기기로 옮길 때는 "파일로 저장"과 "임시 글 불러오기"를 씁니다.
+- 한 번 올릴 때마다 글, 그림, `_data/covers.json`을 커밋 하나로 올립니다. 번역은 만들지 않으며, 아래 번역 순서로 채웁니다.
+- 코드는 `write/`에 있습니다. `md.js`(kramdown과 같은 미리보기), `post.js`(글 파일 모양), `github.js`(올리기), `store.js`(키와 임시 글), `editor.js`(입력), `app.js`(화면). 외부 스크립트를 쓰지 않도록 `write/lib`에 버전을 고정해 두었습니다: MathJax 4.1.3, markdown-it 15.3.0, markdown-it-footnote 4.2.0, DOMPurify 3.5.3, Bootstrap 5.3.9(CSS).
+
+## 파일로 새 글 쓰기
 
 `_posts/2027-01-01-글-주소.md` 처럼 파일을 만들고 아래처럼 시작합니다.
 

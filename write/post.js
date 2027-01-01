@@ -46,3 +46,21 @@ export function setCover(covers, slug, { hook, image, alt }) {
   if (Object.keys(next).length) out[slug] = next; else delete out[slug];
   return out;
 }
+
+/* ---- 글에 쓰인 그림과 파일 ---- */
+const plain = s => { try { return decodeURIComponent(s).normalize('NFC'); } catch { return s; } };
+/** 글이나 설정에 적힌 그림, 파일 경로들 */
+export const assets = text => new Set([...text.matchAll(/assets\/(?:img\/posts|files)\/[^\s)"'<>\]]+/g)].map(m => plain(m[0])));
+/** 번역문에서 그림 줄과 그 설명을 뺍니다 (원문에서 뺀 그림이 번역에 깨진 채 남지 않게) */
+export function dropImages(md, paths) {
+  const out = []; let after = 0; // 1: 방금 그림 줄을 뺌, 2: 설명까지 지남
+  for (const l of md.split('\n')) {
+    if (after === 1 && /^\s*(_.*_|<em>.*<\/em>)\s*$/.test(l)) { after = 2; continue; }
+    if (after && !l.trim() && !(out.at(-1) || '').trim()) { after = 0; continue; }
+    after = 0;
+    const left = l.replace(/!\[[^\]]*\]\(([^)\s]+)\)(\{:[^}]*\})?/g, (m, src) => paths.has(plain(src.replace(/^.*?(?=assets\/)/, ''))) ? '' : m);
+    if (left !== l && !left.trim()) { after = 1; continue; }
+    out.push(left);
+  }
+  return out.join('\n');
+}

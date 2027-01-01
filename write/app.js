@@ -1,6 +1,6 @@
 import { GitHub, OWNER, REPO } from './github.js';
 import { vault, drafts, images, cache } from './store.js';
-import { parse, write, seoul, slugify, coversText, setCover } from './post.js';
+import { parse, write, seoul, slugify, coversText, setCover, assets, dropImages } from './post.js';
 import { tidy } from './md.js';
 import { Preview } from './preview.js';
 import { Editor } from './editor.js';
@@ -109,16 +109,31 @@ async function home() {
   try { await load(); offline = false; draw(); } catch (e) { if (!posts.length) list.replaceChildren(h('p.sub', {}, e.kind === 'offline' ? '인터넷에 연결되면 올린 글이 보여요. 새 글은 지금도 쓸 수 있어요.' : e.message)); else toast(e.message, 'bad'); }
 }
 
-/* 글 삭제: 번역과 표지까지 함께 */
+/** 이 글이 쓰던 그림과 파일 가운데, 바꾼 뒤에는 블로그 어디에서도 쓰지 않는 것. before: 바꾸기 전 글들, next: 바뀔 파일 (지우면 null) */
+async function unused(hd, before, next) {
+  const mine = new Set(before.flatMap(t => [...assets(t)])), dirs = [...new Set([...mine].map(p => p.slice(0, p.lastIndexOf('/') + 1)))].filter(x => x.split('/').length > (x.startsWith('assets/files/') ? 3 : 4));
+  const has = (t, p) => t.includes(p) || t.includes(encodeURI(p)) || assets(t).has(p);
+  const news = [...next.values()].filter(Boolean); let left = [...hd.files.keys()].filter(f => (mine.has(f) || dirs.some(x => f.startsWith(x))) && !news.some(t => has(t, f)));
+  if (!left.length) return [];
+  const texts = [...hd.files].filter(([p]) => !next.has(p) && /\.(md|html|json|ya?ml|css|scss|rb|js)$/.test(p) && !/^(tools|write|\.github)\//.test(p));
+  for (let i = 0; i < texts.length && left.length; i += 8) for (const t of await Promise.all(texts.slice(i, i + 8).map(x => gh.text(x[1])))) left = left.filter(p => !has(t, p));
+  return left;
+}
+/** 불러온 글만으로 어림한, 이 글에만 쓰인 그림과 파일 (안내 문구용) */
+const only = (p, list) => [...list].filter(a => !posts.some(x => x.path !== p.path && assets(x.body).has(a)) && !Object.entries(covers).some(([k, c]) => k !== p.slug && c.image === '/' + a));
+
+/* 글 삭제: 번역, 표지, 이 글에만 쓰인 그림까지 함께 */
 async function erase(p) {
-  if (!await ask('올린 글을 삭제할까요?', `"${p.title}" 글이 네 언어의 블로그에서 모두 사라져요.`, '삭제', { danger: true })) return;
+  const n = only(p, assets(p.body + ' ' + (covers[p.slug]?.image || ''))).length;
+  if (!await ask('올린 글을 삭제할까요?', `"${p.title}" 글이 네 언어의 블로그에서 모두 사라져요.` + (n ? ` 이 글에만 쓰인 그림과 파일 ${n}개도 함께 지워요.` : '') + ' GitHub 저장소의 예전 기록에는 남아요.', '삭제', { danger: true })) return;
   toast('삭제하는 중이에요.');
   try {
     await gh.commit(`글 삭제: ${p.title}`, async hd => {
-      const c = JSON.parse(await gh.text(hd.files.get('_data/covers.json'))), gone = [p.path, ...['en', 'ja', 'zh'].flatMap(l => [`_${l}/${p.name}.md`, `tools/i18n/${l}/${p.name}.txt`]), `tools/i18n/src/${p.name}.txt`].filter(f => hd.files.has(f));
-      const out = gone.map(path => ({ path, sha: null }));
-      if (c[p.slug]) { delete c[p.slug]; out.push({ path: '_data/covers.json', content: coversText(c) }); }
-      return out;
+      const c = JSON.parse(await gh.text(hd.files.get('_data/covers.json'))), docs = [p.path, ...['en', 'ja', 'zh'].map(l => `_${l}/${p.name}.md`)].filter(f => hd.files.has(f));
+      const gone = [...docs, ...['en', 'ja', 'zh', 'src'].map(l => `tools/i18n/${l}/${p.name}.txt`).filter(f => hd.files.has(f))], out = gone.map(path => ({ path, sha: null }));
+      const before = await Promise.all(docs.map(f => gh.text(hd.files.get(f)))), next = new Map(docs.map(f => [f, null]));
+      if (c[p.slug]) { before.push(c[p.slug].image || ''); delete c[p.slug]; next.set('_data/covers.json', coversText(c)); out.push({ path: '_data/covers.json', content: coversText(c) }); }
+      return [...out, ...(await unused(hd, before, next)).map(path => ({ path, sha: null }))];
     });
     posts = posts.filter(x => x.path !== p.path); toast('삭제했어요. 1~2분 뒤 블로그에서도 사라져요.'); home();
   } catch (e) { toast(e.message, 'bad'); }
@@ -252,11 +267,13 @@ async function edit(d) {
     const slugOf = () => { let s = slugify(d.slugText ?? d.title) || d.folder, base = s, n = 2; while (posts.some(p => p.slug.toLowerCase() === s.toLowerCase())) s = `${base}-${n++}`; return s; };
     const addr = h('input', { value: d.old ? d.old.slug : slugOf(), disabled: !!d.old, 'aria-label': '글 주소', onchange: () => { d.slugText = addr.value; addr.value = slugOf(); touch(); } });
     const fixes = tidy(d.body);
+    const keep = assets(d.body + ' ' + d.cover), cut = d.old ? only(d.old, [...assets(d.old.body)].filter(a => !keep.has(a))).length : 0;
     const go = h('button.main', { onclick: () => { if (!d.category) { err.textContent = '카테고리를 골라 주세요.'; return; } if (tagIn.value.trim()) { addTags(tagIn.value); tagIn.value = ''; } err.textContent = ''; publish(go, dlg, err, d.old ? d.old.slug : slugOf()); } }, d.old ? '고쳐 올리기' : '블로그에 올리기');
     const dlg = h('dialog.publish', { onclose: () => dlg.remove(), oncancel: e => { if (go.disabled) e.preventDefault(); } }, h('h2', {}, d.old ? '고친 글 올리기' : '글 올리기'),
       h('div.cols', {}, h('div', {}, h('h3', {}, '카테고리'), catBox, h('h3', {}, '태그'), tagBox, tagIn, sug, h('h3', {}, '글 주소'), h('div.addr', {}, h('span', {}, '/posts/'), addr), !d.old && h('p.sub', {}, '올린 뒤에는 바꿀 수 없어요.')),
         h('div', {}, h('h3', {}, '첫 화면 카드'), h('div.postcard', {}, face, h('div.pc-body', {}, small, kind)), h('label', {}, '표지 문구 (없어도 돼요)'), hook, h('label', {}, '표지 그림'), choose)),
       fixes.count ? h('div.notes', {}, h('span', {}, `형식이 달라 보일 곳이 ${fixes.count}군데 있어요.`), h('button.small', { type: 'button', onclick: e => { ed.replace(tidy(ed.text).fixed); change(); e.target.parentNode.remove(); } }, '고치기')) : null,
+      cut ? h('p.sub', {}, `글에서 뺀 그림과 파일 ${cut}개는 저장소에서도 지워요. 예전 기록에는 남아요.`) : null,
       err, h('div.row.end', {}, h('button', { type: 'button', onclick: () => { if (!go.disabled) dlg.close(); } }, '더 쓰기'), go));
     drawCats(); drawTags(); card(); drawCovers(); document.body.append(dlg); dlg.showModal(); dlg.focus();
   }
@@ -278,6 +295,11 @@ async function edit(d) {
           const out = [{ path, content: file }, ...shas], raw = await gh.text(hd.files.get('_data/covers.json')), c = JSON.parse(raw), had = c[slug];
           const next = coversText(setCover(c, slug, { hook: d.hook, image: d.cover, alt: coverAlt ?? (had?.image === d.cover ? had?.ko?.alt || '' : '') }));
           if (next !== raw) out.push({ path: '_data/covers.json', content: next });
+          if (old && hd.files.has(path)) { // 글에서 뺀 그림은 번역문에서도 빼고, 다른 데 쓰이지 않으면 저장소에서도 지웁니다
+            const was = await gh.text(hd.files.get(path)), now = assets(file), cut = new Set([...assets(was)].filter(a => !now.has(a))), change = new Map([[path, file], ['_data/covers.json', next]]);
+            if (cut.size) for (const l of ['en', 'ja', 'zh']) { const f = `_${l}/${old.name}.md`; if (!hd.files.has(f)) continue; const t = await gh.text(hd.files.get(f)), u = dropImages(t, cut); if (u !== t) { change.set(f, u); out.push({ path: f, content: u }); } }
+            for (const p of await unused(hd, [was, had?.image || ''], change)) if (!shas.some(x => x.path === p)) out.push({ path: p, sha: null });
+          }
           return out;
         });
         gone = true; await drafts.remove(d.id); dlg.close(); done(slug, sha, !!old);

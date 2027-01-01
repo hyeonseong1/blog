@@ -1,4 +1,0 @@
-T|GitHub
-1|This is the GitHub of this blog's owner.
-2|I run various experiments on reinforcement learning.
-8|Please give me lots of stars. 🌠

@@ -133,7 +133,7 @@ module Languages
       out.gsub!(site.config["title"], w[code]["title"])
       out.gsub!(site.config.dig("social", "name"), w[code]["name"]) if page.output_ext == ".html"
       if page.data["ko_url"] && page.data["layout"] == "post"
-        note = %(<p class="tr-note" lang="#{CODES[code]}"><i class="fas fa-language fa-fw"></i> #{w[code]["note"].sub("[", %(<a href="@@#{base}#{page.data["ko_url"]}" data-lang="ko">)).sub("]", "</a>")}</p>)
+        note = %(<p class="tr-note" lang="#{CODES[code]}"><i class="fas fa-language fa-fw"></i> #{w[code]["note"].sub("[", %(<a href="@@#{base}#{page.data["ko_url"]}" data-original>)).sub("]", "</a>")}</p>)
         out.sub!('<div class="content">', note + '<div class="content">')
       end
       page.output = out

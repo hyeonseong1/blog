@@ -1,0 +1,31 @@
+---
+layout: default
+---
+
+<!-- 카테고리 모음: 카테고리마다 기본 표지를 단 카드 하나 -->
+{% include lang.html %}
+
+{% assign measure = site.data.locales[lang].categories.post_measure %}
+{% assign sorted = site.categories | sort %}
+<h1 class="only-read">{{ site.data.locales[lang].tabs.categories }}</h1>
+{% include category-chips.html lang=lang %}
+<div id="post-grid" class="by-category">
+  {% for category in sorted %}
+    {% assign name = category | first %}
+    {% assign entries = category | last %}
+    {% assign newest = entries | first %}
+    {% assign count = entries | size %}
+    <article class="post-card" data-kind="{{ newest.cover.kind }}">
+      <a href="{{ name | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}">
+        <div class="cover">
+          <img
+            src="{{ newest.cover.kind | prepend: '/assets/img/covers/default-' | append: '.svg' | relative_url }}" alt="" width="640" height="440" decoding="async">
+        </div>
+        <div class="post-card-body">
+          <h2 class="post-card-title">{{ name }}</h2>
+          <p class="post-card-meta"><span class="kind">{{ count }} {% if count > 1 %}{{ measure.plural | default: measure }}{% else %}{{ measure.singular | default: measure }}{% endif %}</span></p>
+        </div>
+      </a>
+    </article>
+  {% endfor %}
+</div>

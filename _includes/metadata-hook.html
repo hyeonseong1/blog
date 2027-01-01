@@ -62,3 +62,23 @@
 <link rel="alternate" hreflang="{{ a[0] }}" href="{{ a[1] | absolute_url }}">
 {% endfor %}
 {% if page.alts.en %}<link rel="alternate" hreflang="x-default" href="{{ page.alts.en | absolute_url }}">{% endif %}
+{% if page.content contains '<details class="fold"' %}
+<script>
+  /* 목차나 주소(#제목)로 접힌 곳에 오면 펼쳐 줍니다 (_plugins/folds.rb) */
+  (function () {
+    function open(hash, go) {
+      var el = null;
+      try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) {}
+      var box = el && el.closest('details'), shut = false;
+      for (; box; box = box.parentElement.closest('details')) { if (!box.open) { box.open = true; shut = true; } }
+      if (shut && go) el.scrollIntoView();
+    }
+    document.addEventListener('DOMContentLoaded', function () { if (location.hash) open(location.hash, true); });
+    window.addEventListener('hashchange', function () { open(location.hash, true); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.hash) open(a.hash);
+    }, true);
+  })();
+</script>
+{% endif %}

@@ -1,0 +1,12 @@
+<!-- 카테고리 버튼: 첫 화면과 카테고리 화면 위쪽에 같은 자리로 나옵니다. 글에서 자동으로 만듭니다. -->
+{% assign code = page.code | default: 'ko' %}
+{% assign sorted = site.categories | sort %}
+<nav id="category-chips" aria-label="{{ site.data.locales[include.lang].tabs.categories }}">
+  <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>{{ site.data.i18n.site[code].all }} <small>{{ site.posts | size }}</small></a>
+  {% for category in sorted %}
+    {% assign name = category | first %}
+    {% assign entries = category | last %}
+    {% assign newest = entries | first %}
+    <a href="{{ name | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}" data-kind="{{ newest.cover.kind }}"{% if page.layout == 'category' and page.title == name %} aria-current="page"{% endif %}>{{ name }} <small>{{ entries | size }}</small></a>
+  {% endfor %}
+</nav>

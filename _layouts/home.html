@@ -2,30 +2,11 @@
 layout: default
 ---
 
-<!-- 첫 화면: 글을 표지 카드로 보여 줍니다. 표지는 _plugins/covers.rb 가 정합니다. -->
-
+<!-- 첫 화면: 카테고리 버튼과 글 카드 -->
 {% include lang.html %}
 
-<div id="post-grid">
-  {% for post in paginator.posts %}
-    {% assign cover = post.cover %}
-    <article class="post-card" data-kind="{{ cover.kind }}">
-      <a href="{{ post.url | relative_url }}" aria-labelledby="card-{{ forloop.index }}">
-        <div class="cover{% if cover.photo %} is-photo{% endif %}">
-          <img src="{{ cover.src }}" alt="{{ cover.alt | xml_escape }}" width="640" height="440"{% if forloop.index > 6 %} loading="lazy"{% endif %} decoding="async">
-          {% if cover.hook %}<p class="hook"{% if cover.width %} style="max-width: {{ cover.width }}%"{% endif %}>{{ cover.hook | newline_to_br }}</p>{% endif %}
-        </div>
-        <div class="post-card-body">
-          <h2 class="post-card-title" id="card-{{ forloop.index }}">{{ post.title }}</h2>
-          <p class="post-card-meta">
-            <span class="kind">{{ post.categories | first }}</span>
-            {% include datetime.html date=post.date lang=lang %}
-          </p>
-        </div>
-      </a>
-    </article>
-  {% endfor %}
-</div>
+{% include category-chips.html lang=lang %}
+{% include post-cards.html posts=paginator.posts lang=lang %}
 
 {% if paginator.total_pages > 1 %}
   {% include post-paginator.html %}

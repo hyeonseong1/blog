@@ -1,0 +1,20 @@
+<!-- 이전 글, 다음 글: 같은 카테고리 안에서 이어집니다 (_plugins/series.rb). 처음과 끝에서는 그 카테고리의 목록으로 갑니다. -->
+{% assign words = site.data.locales[include.lang].post.button %}
+{% assign code = page.code | default: 'ko' %}
+{% assign series = page.series %}
+{% capture list_url %}{{ series.name | slugify | url_encode | prepend: '/categories/' | append: '/' | relative_url }}{% endcapture %}
+
+{% if series.name %}
+  <nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+    {% if series.older %}
+      <a href="{{ series.older.url | relative_url }}" class="btn btn-outline-primary" aria-label="{{ words.previous }}: {{ series.older.title | escape }}" data-label="{{ words.previous }}"><p>{{ series.older.title }}</p></a>
+    {% else %}
+      <a href="{{ list_url }}" class="btn btn-outline-primary" aria-label="{{ site.data.i18n.site[code].list }}: {{ series.name }}" data-label="{{ site.data.i18n.site[code].list }}"><p>{{ series.name }} ({{ series.size }})</p></a>
+    {% endif %}
+    {% if series.newer %}
+      <a href="{{ series.newer.url | relative_url }}" class="btn btn-outline-primary" aria-label="{{ words.next }}: {{ series.newer.title | escape }}" data-label="{{ words.next }}"><p>{{ series.newer.title }}</p></a>
+    {% else %}
+      <a href="{{ list_url }}" class="btn btn-outline-primary" aria-label="{{ site.data.i18n.site[code].list }}: {{ series.name }}" data-label="{{ site.data.i18n.site[code].list }}"><p>{{ series.name }} ({{ series.size }})</p></a>
+    {% endif %}
+  </nav>
+{% endif %}

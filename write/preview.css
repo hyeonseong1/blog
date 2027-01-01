@@ -11,3 +11,6 @@ div.kd-math { text-align: center; margin: 1em 0; }
 div.kd-math mjx-container { margin: 0 !important; }
 .highlight > code > pre { margin: 0; padding: .9rem 1.1rem; overflow-x: auto; }
 @media (max-width: 500px) { header h1 { font-size: 1.55rem; } }
+/* 제목 아래 {: .fold } : 블로그에서는 다음 제목까지 접힙니다 */
+.content :is(h2, h3, h4, h5, h6).fold { padding: .6rem .9rem; border: 1px solid rgba(127, 127, 127, .35); border-radius: .6rem; }
+.content .fold::after { content: "블로그에서는 다음 제목까지 접혀 보여요"; display: block; margin-top: .2rem; font-size: .8rem; font-weight: 400; opacity: .65; }

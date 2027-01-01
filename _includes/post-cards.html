@@ -1,0 +1,23 @@
+<!-- 글 카드 목록. 첫 화면과 카테고리 화면이 같이 씁니다. 표지는 _plugins/covers.rb 가 정합니다.
+     img 다음에서 줄을 바꾼 것은 일부러입니다. 테마가 그림마다 확대용 링크를 씌우는데, 카드는 이미 링크라서 피합니다. -->
+<div id="post-grid">
+  {% for post in include.posts %}
+    {% assign cover = post.cover %}
+    <article class="post-card" data-kind="{{ cover.kind }}">
+      <a href="{{ post.url | relative_url }}" aria-labelledby="card-{{ forloop.index }}">
+        <div class="cover{% if cover.photo %} is-photo{% endif %}">
+          <img
+            src="{{ cover.src | relative_url }}" alt="{{ cover.alt | xml_escape }}" width="640" height="440"{% if forloop.index > 6 %} loading="lazy"{% endif %} decoding="async">
+          {% if cover.hook %}<p class="hook"{% if cover.width %} style="max-width: {{ cover.width }}%"{% endif %}>{{ cover.hook | newline_to_br }}</p>{% endif %}
+        </div>
+        <div class="post-card-body">
+          <h2 class="post-card-title" id="card-{{ forloop.index }}">{{ post.title }}</h2>
+          <p class="post-card-meta">
+            <span class="kind">{{ post.categories | first }}</span>
+            {% include datetime.html date=post.date lang=include.lang %}
+          </p>
+        </div>
+      </a>
+    </article>
+  {% endfor %}
+</div>

@@ -1,0 +1,21 @@
+<!-- 읽는 시간: 테마의 셈과 같되, 접어 둔 부분(_plugins/folds.rb)과 코드는 빼고 셉니다. -->
+{% assign body = '' %}
+{% assign parts = include.content | split: '<details class="fold"' %}
+{% for part in parts %}
+  {% if forloop.first %}{% assign body = part %}{% else %}{% assign after = part | split: '</details>' %}{% for a in after offset: 1 %}{% assign body = body | append: a %}{% endfor %}{% endif %}
+{% endfor %}
+{% assign parts = body | split: '<td class="rouge-gutter gl">' %}
+{% for part in parts %}
+  {% if forloop.first %}{% assign body = part %}{% else %}{% assign after = part | split: '</table>' %}{% for a in after offset: 1 %}{% assign body = body | append: a %}{% endfor %}{% endif %}
+{% endfor %}
+{% assign words = body | strip_html | number_of_words: 'auto' %}
+{% assign read_time = words | divided_by: 180 | at_least: 1 %}
+{% assign read_prompt = site.data.locales[include.lang].post.read_time.prompt %}
+<span class="readtime" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ words }} {{ site.data.locales[include.lang].post.words }}">
+  <em>{{ read_time }} {{ site.data.locales[include.lang].post.read_time.unit }}</em>
+  {%- if include.prompt -%}
+    {%- assign prompt_words = read_prompt | number_of_words: 'auto' -%}
+    {%- unless prompt_words > 1 -%}{{ ' ' }}{%- endunless -%}
+    {{ read_prompt }}
+  {%- endif -%}
+</span>

@@ -36,9 +36,9 @@ comments:
   provider: giscus
   giscus:
     repo: hyeonseong1/blog
-    repo_id:
+    repo_id: R_kgDOWp4RNw
     category: Announcements # 새 토론은 giscus와 주인만 만들 수 있고, 댓글은 누구나 답니다.
-    category_id:
+    category_id: DIC_kwDOWp4RN84DO5uo
     # 글마다 토론 하나. 한 글의 한국어, 영어, 중국어, 일본어 쪽이 같은 토론을 씁니다.
     strict: 1 # 비슷한 글끼리 댓글이 섞이지 않게
     input_position: top
